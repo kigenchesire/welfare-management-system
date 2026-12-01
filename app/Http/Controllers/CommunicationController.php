@@ -80,7 +80,27 @@ class CommunicationController extends Controller
             ->when($request->input('category'), fn ($q, $c) => $q->where('category', $c))
             ->latest()->paginate(50)->withQueryString();
 
-        return view('communication.sms-logs', compact('logs'));
+        $quota = SmsService::quota();
+
+        // Monthly cards for the last 12 months: sent / not delivered per month.
+        $from = now()->startOfMonth()->subMonths(11);
+        $rows = SmsLog::where('created_at', '>=', $from)->whereIn('status', ['sent', 'failed', 'blocked'])
+            ->get(['status', 'created_at']);
+        $months = [];
+        for ($d = now()->startOfMonth(); $d->gte($from); $d->subMonth()) {
+            $months[$d->format('Y-m')] = ['label' => $d->format('M Y'), 'sent' => 0, 'failed' => 0];
+        }
+        foreach ($rows as $r) {
+            $k = $r->created_at->format('Y-m');
+            if (isset($months[$k])) {
+                $months[$k][$r->status === 'sent' ? 'sent' : 'failed']++;
+            }
+        }
+
+        $byCategory = SmsLog::where('status', 'sent')->whereBetween('created_at', [$quota['start'], $quota['end']])
+            ->selectRaw('category, COUNT(*) as total')->groupBy('category')->orderByDesc('total')->pluck('total', 'category');
+
+        return view('communication.sms-logs', compact('logs', 'quota', 'months', 'byCategory'));
     }
 
     public function testSms(Request $request, SmsService $sms)

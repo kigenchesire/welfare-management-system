@@ -21,9 +21,15 @@ class MemberController extends Controller
     {
         return [
             'full_name' => ['required', 'string', 'max:150'],
-            'national_id' => ['required', 'string', 'max:30', 'regex:/^[A-Za-z0-9\-]+$/',
+            // The phone number is the member's identifier (login username); National ID is optional.
+            'phone' => ['required', 'string', 'max:20', 'regex:/^\+?[0-9 ]{9,15}$/',
+                function ($attribute, $value, $fail) use ($member) {
+                    if (Member::phoneTaken($value, $member?->id)) {
+                        $fail('This phone number is already registered to another member.');
+                    }
+                }],
+            'national_id' => ['nullable', 'string', 'max:30', 'regex:/^[A-Za-z0-9\-]+$/',
                 Rule::unique('members', 'national_id')->ignore($member?->id)],
-            'phone' => ['required', 'string', 'max:20', 'regex:/^\+?[0-9 ]{9,15}$/'],
             'email' => ['nullable', 'email:filter', 'max:150'],
             'residential_address' => ['nullable', 'string', 'max:200'],
             'alternative_contact' => ['nullable', 'string', 'max:60'],
@@ -64,7 +70,7 @@ class MemberController extends Controller
         if ($request->boolean('approve_now') && $request->user()->can('members.approve')) {
             $this->members->approve($member);
 
-            return redirect()->route('members.show', $member)->with('success', 'Member registered and approved. Login: '.$member->national_id.' / '.User::DEFAULT_PASSWORD);
+            return redirect()->route('members.show', $member)->with('success', 'Member registered and approved. Login: '.$member->login_username.' / '.User::DEFAULT_PASSWORD);
         }
 
         return redirect()->route('members.show', $member)->with('success', 'Registration saved as pending.');
@@ -101,9 +107,10 @@ class MemberController extends Controller
         // Keep the login account in step with the member record.
         if ($member->user) {
             $emailFree = ! $member->email || ! User::where('email', $member->email)->whereKeyNot($member->user_id)->exists();
+            $usernameFree = ! User::withTrashed()->where('username', $member->login_username)->whereKeyNot($member->user_id)->exists();
             $member->user->update([
                 'name' => $member->full_name,
-                'username' => $member->national_id,
+                'username' => $usernameFree ? $member->login_username : $member->user->username,
                 'phone' => $member->phone,
                 'email' => $emailFree ? $member->email : $member->user->email,
             ]);
@@ -117,7 +124,7 @@ class MemberController extends Controller
         $this->members->approve($member);
 
         return redirect()->route('members.show', $member)
-            ->with('success', $member->full_name.' approved as '.$member->fresh()->member_no.'. Login: '.$member->national_id.' / '.User::DEFAULT_PASSWORD);
+            ->with('success', $member->full_name.' approved as '.$member->fresh()->member_no.'. Login: '.$member->fresh()->login_username.' / '.User::DEFAULT_PASSWORD);
     }
 
     public function reject(Request $request, Member $member)
@@ -161,7 +168,7 @@ class MemberController extends Controller
 
         return response()->json($members->map(fn ($m) => [
             'id' => $m->id,
-            'text' => $m->full_name.' - ID '.$m->national_id.($m->member_no ? ' ('.$m->member_no.')' : ''),
+            'text' => $m->full_name.' - '.$m->phone.($m->member_no ? ' ('.$m->member_no.')' : ''),
             'status' => $m->status,
             'balance' => money($m->balance),
         ]));

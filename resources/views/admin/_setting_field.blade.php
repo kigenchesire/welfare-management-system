@@ -22,6 +22,9 @@
                     <input type="text" name="{{ $key }}" id="{{ $key }}" class="form-control" value="{{ $value }}" pattern="#[0-9a-fA-F]{6}">
                 </div>
                 @break
+            @case('date')
+                <input type="date" name="{{ $key }}" id="{{ $key }}" class="form-control" value="{{ $value }}">
+                @break
             @case('password')
                 <input type="password" name="{{ $key }}" id="{{ $key }}" class="form-control" autocomplete="new-password" placeholder="{{ $value ? 'Saved - leave blank to keep' : '' }}">
                 @break

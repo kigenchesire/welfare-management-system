@@ -24,7 +24,7 @@ class MemberService
         $member = DB::transaction(function () use ($data, $beneficiaries, $source) {
             $member = Member::create([
                 'full_name' => $data['full_name'],
-                'national_id' => $data['national_id'],
+                'national_id' => $data['national_id'] ?? null,
                 'phone' => $data['phone'],
                 'email' => $data['email'] ?? null,
                 'residential_address' => $data['residential_address'] ?? null,
@@ -42,7 +42,7 @@ class MemberService
         });
 
         NotificationService::toRoles(['Secretary', 'Administrator'], 'registration', 'New member registration',
-            $member->full_name.' (ID '.$member->national_id.') has applied for membership.', route('members.show', $member));
+            $member->full_name.' ('.$member->phone.') has applied for membership.', route('members.show', $member));
 
         return $member;
     }
@@ -56,16 +56,20 @@ class MemberService
                 throw ValidationException::withMessages(['member' => 'Only pending registrations can be approved.']);
             }
 
-            $user = User::withTrashed()->where('username', $member->national_id)->first();
+            $username = $member->login_username;
+            if (! $username) {
+                throw ValidationException::withMessages(['member' => 'The member needs a valid phone number before approval.']);
+            }
+            $user = User::withTrashed()->where('username', $username)->first();
             if ($user && $user->member && $user->member->id !== $member->id) {
-                throw ValidationException::withMessages(['member' => 'A login account with this National ID already exists.']);
+                throw ValidationException::withMessages(['member' => 'A login account with this phone number already exists.']);
             }
             $emailTaken = $member->email && User::where('email', $member->email)->when($user, fn ($q) => $q->where('id', '!=', $user->id))->exists();
 
             $user ??= new User();
             $user->fill([
                 'name' => $member->full_name,
-                'username' => $member->national_id,
+                'username' => $username,
                 'email' => $emailTaken ? null : $member->email,
                 'phone' => $member->phone,
                 'password' => User::DEFAULT_PASSWORD,
@@ -171,7 +175,7 @@ class MemberService
         return SmsService::render('sms_tpl_credentials', [
             'name' => $member->full_name,
             'member_no' => $member->member_no,
-            'username' => $member->national_id,
+            'username' => $member->login_username,
             'password' => User::DEFAULT_PASSWORD,
             'login_url' => route('login'),
         ]);

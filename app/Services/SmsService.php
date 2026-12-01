@@ -54,6 +54,12 @@ class SmsService
                 return $log;
             }
 
+            if ($blocked = self::quotaBlockReason()) {
+                $log->update(['status' => 'blocked', 'response' => $blocked]);
+
+                return $log;
+            }
+
             [$ok, $response, $messageId] = $this->dispatch($cfg, $phone, $message);
             $log->update([
                 'status' => $ok ? 'sent' : 'failed',
@@ -95,6 +101,54 @@ class SmsService
                 $this->send($phone, $text, $category, $memberId ? Member::withTrashed()->find($memberId) : null);
             }
         });
+    }
+
+    /**
+     * The yearly SMS allowance: limit and expiry come from System Settings > SMS Gateway.
+     * The SMS year runs for 12 months up to the expiry date (or the calendar year if no
+     * expiry date is set). Only messages actually sent count against the limit.
+     */
+    public static function quota(): array
+    {
+        $limit = (int) Settings::get('sms_annual_limit', 0);
+        $expiryRaw = Settings::get('sms_year_expiry');
+        $expiry = null;
+        if ($expiryRaw) {
+            try {
+                $expiry = \Illuminate\Support\Carbon::parse($expiryRaw)->endOfDay();
+            } catch (\Throwable $e) {
+                $expiry = null;
+            }
+        }
+        $end = $expiry ?? now()->endOfYear();
+        $start = $end->copy()->subYear()->addSecond();
+        $used = SmsLog::where('status', 'sent')->whereBetween('created_at', [$start, $end])->count();
+
+        return [
+            'limit' => $limit,
+            'used' => $used,
+            'remaining' => $limit > 0 ? max(0, $limit - $used) : null,
+            'percent' => $limit > 0 ? min(100, round($used / $limit * 100, 1)) : 0,
+            'start' => $start,
+            'end' => $end,
+            'expiry_set' => (bool) $expiry,
+            'expired' => $expiry !== null && now()->greaterThan($expiry),
+            'days_left' => $expiry ? max(0, (int) now()->startOfDay()->diffInDays($expiry->copy()->startOfDay(), false)) : null,
+        ];
+    }
+
+    /** Why sending is not allowed right now, or null when it is. */
+    public static function quotaBlockReason(): ?string
+    {
+        $q = self::quota();
+        if ($q['expired']) {
+            return 'The SMS year expired on '.$q['end']->format('d M Y').'. Renew the SMS bundle and update the expiry date in System Settings.';
+        }
+        if ($q['limit'] > 0 && $q['used'] >= $q['limit']) {
+            return 'The annual SMS limit of '.number_format($q['limit']).' messages has been reached.';
+        }
+
+        return null;
     }
 
     /** Fill a template saved in settings with values. Common group values are added automatically. */

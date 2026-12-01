@@ -82,7 +82,7 @@
                     <table class="table mb-0">
                         @forelse($secretary['pending'] as $m)
                             <tr>
-                                <td><a href="{{ route('members.show', $m) }}">{{ $m->full_name }}</a><div class="small text-muted">ID {{ $m->national_id }} &middot; {{ $m->phone }}</div></td>
+                                <td><a href="{{ route('members.show', $m) }}">{{ $m->full_name }}</a><div class="small text-muted">{{ $m->phone }}@if($m->national_id) &middot; ID {{ $m->national_id }}@endif</div></td>
                                 <td class="text-end small text-muted">{{ $m->created_at->diffForHumans() }}</td>
                             </tr>
                         @empty

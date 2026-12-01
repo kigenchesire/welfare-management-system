@@ -22,8 +22,9 @@ class PaymentService
      */
     public function recordDeposit(Member $member, array $data, ?WelfareCase $case = null): Payment
     {
-        $reference = strtoupper(trim($data['reference']));
-        if (Payment::where('reference', $reference)->exists()) {
+        // The transaction code is optional (e.g. cash). Without one, the receipt number is used.
+        $reference = strtoupper(trim((string) ($data['reference'] ?? '')));
+        if ($reference !== '' && Payment::where('reference', $reference)->exists()) {
             throw ValidationException::withMessages(['reference' => 'A payment with reference '.$reference.' has already been recorded.']);
         }
 
@@ -36,11 +37,12 @@ class PaymentService
         }
 
         [$payment, $caseIds] = DB::transaction(function () use ($member, $data, $reference, $case, $caseInvoice) {
+            $tmp = 'TMP'.uniqid('', true);
             $payment = Payment::create([
-                'receipt_no' => 'TMP'.uniqid('', true),
+                'receipt_no' => $tmp,
                 'member_id' => $member->id,
                 'welfare_case_id' => $case?->id,
-                'reference' => $reference,
+                'reference' => $reference !== '' ? $reference : $tmp,
                 'amount' => round((float) $data['amount'], 2),
                 'transaction_cost' => isset($data['transaction_cost']) && $data['transaction_cost'] !== '' ? round((float) $data['transaction_cost'], 2) : null,
                 'payment_date' => $data['payment_date'],
@@ -49,7 +51,8 @@ class PaymentService
                 'status' => 'confirmed',
                 'recorded_by' => auth()->id(),
             ]);
-            $payment->update(['receipt_no' => 'RCT'.str_pad((string) $payment->id, 6, '0', STR_PAD_LEFT)]);
+            $receiptNo = 'RCT'.str_pad((string) $payment->id, 6, '0', STR_PAD_LEFT);
+            $payment->update(['receipt_no' => $receiptNo] + ($reference === '' ? ['reference' => $receiptNo] : []));
 
             $this->wallets->credit($member, (float) $payment->amount, 'deposit',
                 'Deposit '.$payment->reference.' ('.$payment->method.')', ['payment_id' => $payment->id]);

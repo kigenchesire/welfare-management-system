@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\Services\AuditLogger;
+use App\Services\SmsService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -33,9 +34,14 @@ class AuthController extends Controller
             throw ValidationException::withMessages(['login' => 'Too many attempts. Try again in '.RateLimiter::availableIn($throttleKey).' seconds.']);
         }
 
-        // Sign in with National ID / username, email or phone number.
+        // Sign in with phone number (members' username), username or email.
+        // Phone numbers match in any format: 0712 345 678, 712345678 or +254712345678.
         $login = trim($data['login']);
-        $user = User::where('username', $login)->orWhere('email', $login)->orWhere('phone', $login)->first();
+        $phone = preg_match('/^\+?[0-9 ]{9,15}$/', $login) ? SmsService::normalizePhone($login) : null;
+        $user = User::where('username', $login)->orWhere('email', $login)->orWhere('phone', $login)
+            ->when($phone, fn ($q) => $q->orWhere('username', $phone))
+            ->orderByRaw('CASE WHEN username = ? THEN 0 ELSE 1 END', [$phone ?? $login])
+            ->first();
 
         if (! $user || ! Hash::check($data['password'], $user->password)) {
             RateLimiter::hit($throttleKey, 60);

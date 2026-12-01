@@ -27,4 +27,4 @@
         --brand-2: {{ $s['secondary_color'] ?: '#c89b3c' }};
     }
 </style>
-<link href="{{ asset('css/app.css') }}?v=1" rel="stylesheet">
+<link href="{{ asset('css/app.css') }}?v=2" rel="stylesheet">

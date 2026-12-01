@@ -3,12 +3,12 @@
 
 @section('content')
     <h1 class="h5 fw-bold mb-1">Members Login</h1>
-    <!--<p class="text-muted small mb-4">Use your National ID number, phone number or email address.</p>-->
+    <!--<p class="text-muted small mb-4">Use your phone number or email address.</p>-->
 
     <form method="POST" action="{{ route('login') }}" data-no-lock>
         @csrf
         <div class="mb-3">
-            <label class="form-label" for="login">National ID / phone / email</label>
+            <label class="form-label" for="login">Phone number / email</label>
             <input type="text" class="form-control @error('login') is-invalid @enderror" id="login" name="login" value="{{ old('login') }}" required autofocus autocomplete="username">
         </div>
         <div class="mb-3">

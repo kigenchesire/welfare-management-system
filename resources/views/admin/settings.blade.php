@@ -29,6 +29,13 @@
                     Template placeholders: {name} {group} {currency} {amount} {outstanding} {balance} {reference} {paybill} {case_no} {deceased} {category} {member} {invoice_no} {title} {member_no} {username} {password} {login_url}.
                     SMS failures never stop a payment or case from being saved; they are recorded in SMS Logs.
                 </div>
+                @php($quota = \App\Services\SmsService::quota())
+                <div class="alert {{ \App\Services\SmsService::quotaBlockReason() ? 'alert-danger' : 'alert-info' }} small">
+                    <strong>SMS usage:</strong> {{ number_format($quota['used']) }} sent
+                    @if($quota['limit'] > 0) of {{ number_format($quota['limit']) }} ({{ number_format($quota['remaining']) }} remaining)@endif
+                    between {{ $quota['start']->format('d M Y') }} and {{ $quota['end']->format('d M Y') }}.
+                    When the limit is reached or the expiry date passes, messages are logged as "blocked" and not sent.
+                </div>
             @endif
 
             <div class="row g-3">

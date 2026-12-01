@@ -88,7 +88,7 @@ class WelfareCaseController extends Controller
         $data = $request->validate([
             'member_id' => ['required', 'exists:members,id'],
             'amount' => ['required', 'numeric', 'min:1', 'max:10000000'],
-            'reference' => ['required', 'string', 'max:60', 'regex:/^[A-Za-z0-9\-\/]+$/'],
+            'reference' => ['nullable', 'string', 'max:60', 'regex:/^[A-Za-z0-9\-\/]+$/'],
             'payment_date' => ['required', 'date', 'before_or_equal:today'],
             'transaction_cost' => ['nullable', 'numeric', 'min:0', 'max:100000'],
             'remarks' => ['nullable', 'string', 'max:250'],

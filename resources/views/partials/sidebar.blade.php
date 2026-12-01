@@ -18,6 +18,7 @@
 
     <div class="py-2">
         {!! $link('dashboard', 'Dashboard', 'speedometer2') !!}
+        {!! $link('resources.index', 'Resources', 'folder2-open', [], 'resources.*') !!}
 
         @if($u->member)
             <div class="sidebar-section">My Account</div>

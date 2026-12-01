@@ -35,7 +35,7 @@
             <div class="card-body">
                 <dl class="dl-grid">
                     <dt>Full name</dt><dd>{{ $member->full_name }}</dd>
-                    <dt>National ID</dt><dd>{{ $member->national_id }}</dd>
+                    <dt>National ID</dt><dd>{{ $member->national_id ?: '-' }}</dd>
                     <dt>Mobile</dt><dd>{{ $member->phone }}</dd>
                     <dt>Email</dt><dd>{{ $member->email ?: '-' }}</dd>
                     <dt>Address</dt><dd>{{ $member->residential_address ?: '-' }}</dd>

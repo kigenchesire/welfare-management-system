@@ -22,7 +22,7 @@
             <div class="card-body">
                 <dl class="dl-grid">
                     <dt>Name</dt><dd>{{ $member->full_name }}</dd>
-                    <dt>National ID</dt><dd>{{ $member->national_id }}</dd>
+                    <dt>National ID</dt><dd>{{ $member->national_id ?: '-' }}</dd>
                     <dt>Phone</dt><dd>{{ $member->phone }}</dd>
                     <dt>Member since</dt><dd>{{ $member->registration_date->format('d M Y') }}</dd>
                 </dl>

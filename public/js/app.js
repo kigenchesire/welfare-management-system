@@ -136,3 +136,83 @@
         }
     });
 })();
+
+/* Page loader: a progress bar (and, on slow pages, a spinner) while moving between pages.
+   Skipped for new tabs, downloads (?pdf=1, ?export=, ?download=1), #anchors and
+   anything marked data-no-loader. */
+(function () {
+    'use strict';
+
+    var bar, overlay, timer, spinnerTimer, safety, progress = 0;
+
+    function build() {
+        if (bar) return;
+        bar = document.createElement('div');
+        bar.className = 'page-loader-bar';
+        overlay = document.createElement('div');
+        overlay.className = 'page-loader-overlay';
+        overlay.innerHTML = '<div class="page-loader-spinner" role="status" aria-label="Loading"></div>';
+        document.body.appendChild(bar);
+        document.body.appendChild(overlay);
+    }
+
+    function start() {
+        build();
+        clearInterval(timer); clearTimeout(spinnerTimer); clearTimeout(safety);
+        progress = 8;
+        bar.style.transition = 'none';
+        bar.style.width = '0';
+        bar.classList.add('active');
+        void bar.offsetWidth; // restart the transition
+        bar.style.transition = '';
+        bar.style.width = progress + '%';
+        // Ease towards 90% until the next page arrives.
+        timer = setInterval(function () {
+            progress += (90 - progress) * 0.08;
+            bar.style.width = progress + '%';
+        }, 200);
+        spinnerTimer = setTimeout(function () { overlay.classList.add('active'); }, 450);
+        safety = setTimeout(stop, 15000); // never leave the page covered
+    }
+
+    function stop() {
+        if (!bar) return;
+        clearInterval(timer); clearTimeout(spinnerTimer); clearTimeout(safety);
+        overlay.classList.remove('active');
+        bar.style.width = '100%';
+        setTimeout(function () { bar.classList.remove('active'); bar.style.width = '0'; }, 250);
+    }
+
+    function isDownload(url) {
+        return url.searchParams.has('pdf') || url.searchParams.has('export') || url.searchParams.has('download');
+    }
+
+    document.addEventListener('click', function (e) {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        var a = e.target.closest('a[href]');
+        if (!a || a.hasAttribute('data-no-loader') || a.hasAttribute('download') || a.hasAttribute('data-bs-toggle')) return;
+        if (a.target && a.target !== '_self') return;
+        var href = a.getAttribute('href');
+        if (!href || href.charAt(0) === '#' || /^(javascript|mailto|tel|sms):/i.test(href)) return;
+        var url = new URL(a.href, location.href);
+        if (url.origin !== location.origin || isDownload(url)) return;
+        if (url.pathname === location.pathname && url.search === location.search && url.hash) return; // same-page anchor
+        start();
+    });
+
+    // Run after the confirm / validation handlers so a cancelled submit shows nothing.
+    document.addEventListener('submit', function (e) {
+        var form = e.target;
+        if (form.hasAttribute('data-no-loader') || (form.target && form.target !== '_self')) return;
+        setTimeout(function () {
+            if (e.defaultPrevented) return;
+            var action = new URL(form.action || location.href, location.href);
+            if (form.method.toLowerCase() === 'get' && isDownload(action)) return;
+            start();
+        }, 0);
+    });
+
+    // Back/forward cache and finished loads.
+    window.addEventListener('pageshow', stop);
+    document.addEventListener('DOMContentLoaded', function () { build(); });
+})();

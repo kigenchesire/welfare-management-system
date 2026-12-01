@@ -17,7 +17,7 @@
                         <div class="col-md-6">
                             <label class="form-label" for="username">Username</label>
                             <input type="text" name="username" id="username" class="form-control" value="{{ old('username', $user->username) }}" required maxlength="100">
-                            <div class="form-text">Used to sign in (members use their National ID).</div>
+                            <div class="form-text">Used to sign in (members use their phone number).</div>
                         </div>
                         <div class="col-md-6">
                             <label class="form-label" for="email">Email</label>

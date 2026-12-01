@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section('title', 'Wallet: '.$member->full_name)
-@section('subtitle', $member->member_no.' · ID '.$member->national_id)
+@section('subtitle', $member->member_no.' · '.$member->phone)
 
 @section('actions')
     <a href="{{ route('members.show', $member) }}" class="btn btn-outline-secondary">Member profile</a>

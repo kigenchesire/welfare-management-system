@@ -13,8 +13,8 @@
 
                     <div class="mb-3">
                         <label class="form-label" for="memberSearch">1. Member</label>
-                        <input type="text" class="form-control" id="memberSearch" placeholder="Search by National ID, name or member number..." autocomplete="off"
-                               value="{{ $member ? $member->full_name.' - ID '.$member->national_id : '' }}">
+                        <input type="text" class="form-control" id="memberSearch" placeholder="Search by phone number, name or member number..." autocomplete="off"
+                               value="{{ $member ? $member->full_name.' - '.$member->phone : '' }}">
                         <input type="hidden" name="member_id" id="member_id" value="{{ old('member_id', $member?->id) }}">
                         <div class="list-group mt-1" id="memberResults"></div>
                         <div class="form-text" id="memberBalance">{{ $member ? 'Current wallet balance: '.money($member->balance) : '' }}</div>
@@ -25,8 +25,9 @@
                             <input type="number" step="0.01" min="1" name="amount" id="amount" class="form-control" value="{{ old('amount') }}" required>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label" for="reference">3. Transaction code / reference</label>
-                            <input type="text" name="reference" id="reference" class="form-control text-uppercase" value="{{ old('reference') }}" required maxlength="60" placeholder="e.g. SGH7K2L9QP">
+                            <label class="form-label" for="reference">3. Transaction code / reference <span class="text-muted small">(optional)</span></label>
+                            <input type="text" name="reference" id="reference" class="form-control text-uppercase" value="{{ old('reference') }}" maxlength="60" placeholder="e.g. SGH7K2L9QP">
+                            <div class="form-text">Leave blank if there is none (e.g. cash). The receipt number is used instead.</div>
                         </div>
                         <div class="col-md-6">
                             <label class="form-label" for="payment_date">4. Payment date</label>
@@ -57,7 +58,7 @@
                         <li>Outstanding invoices are settled automatically from the wallet, oldest first.</li>
                     @endif
                     <li>The member is notified (dashboard and SMS).</li>
-                    <li>Each transaction code can only be recorded once.</li>
+                    <li>Each transaction code can only be recorded once. The code is optional.</li>
                 </ul>
             </div>
         </div>

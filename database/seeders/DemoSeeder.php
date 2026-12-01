@@ -32,7 +32,7 @@ class DemoSeeder extends Seeder
             ['Faith Njeri', '20000005', '0711000005'], ['David Mwangi', '20000006', '0711000006'],
         ];
         foreach ($people as $i => [$name, $id, $phone]) {
-            if (\App\Models\Member::where('national_id', $id)->exists()) {
+            if (\App\Models\Member::phoneTaken($phone)) {
                 continue;
             }
             $m = $service->register(['full_name' => $name, 'national_id' => $id, 'phone' => $phone, 'residential_address' => 'Nairobi'], [

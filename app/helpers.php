@@ -27,7 +27,7 @@ if (! function_exists('status_badge')) {
             'active', 'paid', 'confirmed', 'sent', 'fully_collected', 'closed' => 'text-bg-success',
             'pending', 'partially_paid', 'in_progress' => 'text-bg-warning',
             'open' => 'text-bg-primary',
-            'unpaid', 'failed', 'rejected', 'suspended' => 'text-bg-danger',
+            'unpaid', 'failed', 'rejected', 'suspended', 'blocked' => 'text-bg-danger',
             default => 'text-bg-secondary',
         };
     }

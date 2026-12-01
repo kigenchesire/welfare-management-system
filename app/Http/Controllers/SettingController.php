@@ -92,6 +92,7 @@ class SettingController extends Controller
                 'image' => $key === 'favicon' ? ['nullable', 'image', 'mimes:png,jpg,jpeg,ico', 'max:512'] : self::IMAGE_RULES,
                 'number' => ['nullable', 'numeric', 'min:0', 'max:10000000'],
                 'color' => ['nullable', 'regex:/^#[0-9a-fA-F]{6}$/'],
+                'date' => ['nullable', 'date'],
                 'boolean' => ['nullable'],
                 'select' => ['nullable', 'in:'.implode(',', array_keys(SettingDefinitions::SMS_PROVIDERS))],
                 'textarea' => ['nullable', 'string', 'max:5000'],

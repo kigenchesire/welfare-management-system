@@ -6,14 +6,14 @@
 <div class="card">
     <div class="table-responsive">
         <table class="table mb-0">
-            <thead><tr><th>Applied</th><th>Name</th><th>National ID</th><th>Phone</th><th>Beneficiaries</th><th>Source</th><th class="text-end">Action</th></tr></thead>
+            <thead><tr><th>Applied</th><th>Name</th><th>Phone</th><th>National ID</th><th>Beneficiaries</th><th>Source</th><th class="text-end">Action</th></tr></thead>
             <tbody>
             @forelse($members as $m)
                 <tr>
                     <td class="text-nowrap">{{ $m->created_at->format('d M Y') }}</td>
                     <td><a href="{{ route('members.show', $m) }}">{{ $m->full_name }}</a></td>
-                    <td>{{ $m->national_id }}</td>
                     <td>{{ $m->phone }}</td>
+                    <td>{{ $m->national_id }}</td>
                     <td>{{ $m->beneficiaries_count }}</td>
                     <td>{{ ucfirst($m->source) }}</td>
                     <td class="text-end text-nowrap">

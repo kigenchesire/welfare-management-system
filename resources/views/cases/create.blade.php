@@ -13,7 +13,7 @@
 
                     <div class="mb-3">
                         <label class="form-label" for="memberSearch">1. Affected member</label>
-                        <input type="text" class="form-control" id="memberSearch" placeholder="Type a name, National ID or member number..." autocomplete="off" value="{{ $member ? $member->full_name.' - ID '.$member->national_id : '' }}">
+                        <input type="text" class="form-control" id="memberSearch" placeholder="Type a name, phone number or member number..." autocomplete="off" value="{{ $member ? $member->full_name.' - '.$member->phone : '' }}">
                         <input type="hidden" name="member_id" id="member_id" value="{{ old('member_id', $member?->id) }}">
                         <div class="list-group mt-1" id="memberResults"></div>
                     </div>

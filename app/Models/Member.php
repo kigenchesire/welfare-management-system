@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\SmsService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -43,6 +44,35 @@ class Member extends Model
     public function getStatusLabelAttribute(): string
     {
         return self::STATUSES[$this->status] ?? ucfirst($this->status);
+    }
+
+    /** The member's login username: their phone number in international format (+2547XXXXXXXX). */
+    public function getLoginUsernameAttribute(): ?string
+    {
+        return SmsService::normalizePhone($this->phone);
+    }
+
+    /** Empty National ID is stored as NULL so several members may leave it out. */
+    public function setNationalIdAttribute($value): void
+    {
+        $value = is_string($value) ? trim($value) : $value;
+        $this->attributes['national_id'] = ($value === '' || $value === null) ? null : $value;
+    }
+
+    /**
+     * Is this phone number already used by another (non-rejected) member?
+     * Compared in normalised form so 0712 345 678 and +254712345678 match.
+     */
+    public static function phoneTaken(?string $phone, ?int $ignoreId = null): bool
+    {
+        $target = SmsService::normalizePhone($phone);
+        if (! $target) {
+            return false;
+        }
+        return self::where('status', '!=', 'rejected')
+            ->when($ignoreId, fn ($q) => $q->whereKeyNot($ignoreId))
+            ->pluck('phone')
+            ->contains(fn ($p) => SmsService::normalizePhone($p) === $target);
     }
 
     public function getBalanceAttribute(): float

@@ -20,14 +20,14 @@
         </form>
         <div class="table-responsive">
             <table class="table table-hover datatable">
-                <thead><tr><th>Member No</th><th>Name</th><th>National ID</th><th>Phone</th><th>Registered</th><th>Status</th><th class="text-end">Wallet</th></tr></thead>
+                <thead><tr><th>Member No</th><th>Name</th><th>Phone</th><th>National ID</th><th>Registered</th><th>Status</th><th class="text-end">Wallet</th></tr></thead>
                 <tbody>
                 @forelse($members as $m)
                     <tr>
                         <td>{{ $m->member_no ?? '-' }}</td>
                         <td><a href="{{ route('members.show', $m) }}">{{ $m->full_name }}</a></td>
-                        <td>{{ $m->national_id }}</td>
                         <td>{{ $m->phone }}</td>
+                        <td>{{ $m->national_id }}</td>
                         <td data-order="{{ $m->registration_date->format('Y-m-d') }}">{{ $m->registration_date->format('d M Y') }}</td>
                         <td><span class="badge {{ status_badge($m->status) }}">{{ $m->status_label }}</span></td>
                         <td class="text-end amount" data-order="{{ $m->balance }}">{{ number_format($m->balance, 2) }}</td>

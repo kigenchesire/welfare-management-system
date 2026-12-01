@@ -36,6 +36,9 @@ class Permissions
             'announcements.manage' => 'Send announcements',
             'sms.view' => 'View SMS logs',
         ],
+        'Resources' => [
+            'resources.manage' => 'Upload and remove resource documents (constitution, minutes...)',
+        ],
         'Administration' => [
             'users.manage' => 'Manage user accounts',
             'roles.manage' => 'Manage roles and permissions',
@@ -57,6 +60,7 @@ class Permissions
             'Chairperson' => [
                 'members.view', 'cases.view', 'invoices.view', 'wallets.view', 'finance.view', 'office.view',
                 'reports.members', 'reports.welfare', 'reports.financial', 'sms.view', 'audit.view',
+                'resources.manage',
             ],
             'Secretary' => [
                 'members.view', 'members.manage', 'members.approve', 'beneficiaries.manage',

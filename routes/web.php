@@ -14,6 +14,7 @@ use App\Http\Controllers\OfficeController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PwaController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\ResourceController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\WalletController;
 use App\Http\Controllers\WelfareCaseController;
@@ -55,6 +56,15 @@ Route::middleware(['auth', 'active'])->group(function () {
     Route::get('/notifications', [CommunicationController::class, 'notifications'])->name('notifications');
     Route::get('/notifications/{notification}', [CommunicationController::class, 'readNotification'])->name('notifications.read');
     Route::post('/notifications/read-all', [CommunicationController::class, 'readAll'])->name('notifications.read-all');
+
+    // Resources (constitution, minutes, ...): every signed-in user can read them.
+    Route::get('/resources', [ResourceController::class, 'index'])->name('resources.index');
+    Route::get('/resources/{document}', [ResourceController::class, 'show'])->whereNumber('document')->name('resources.show');
+    Route::middleware('permission:resources.manage')->group(function () {
+        Route::post('/resources', [ResourceController::class, 'store'])->name('resources.store');
+        Route::put('/resources/{document}', [ResourceController::class, 'update'])->name('resources.update');
+        Route::delete('/resources/{document}', [ResourceController::class, 'destroy'])->name('resources.destroy');
+    });
 
     // Member self-service (always scoped to the signed-in member).
     Route::prefix('my')->name('member.')->controller(MemberPortalController::class)->group(function () {

@@ -181,8 +181,8 @@
                         <input type="number" step="0.01" min="1" name="amount" id="payAmount" class="form-control" value="{{ old('amount') }}" required>
                     </div>
                     <div class="col-6">
-                        <label class="form-label" for="payReference">Transaction code</label>
-                        <input type="text" name="reference" id="payReference" class="form-control text-uppercase" maxlength="60" value="{{ old('reference') }}" required>
+                        <label class="form-label" for="payReference">Transaction code <span class="text-muted small">(optional)</span></label>
+                        <input type="text" name="reference" id="payReference" class="form-control text-uppercase" maxlength="60" value="{{ old('reference') }}">
                     </div>
                     <div class="col-6">
                         <label class="form-label" for="payDate">Payment date</label>
@@ -330,7 +330,7 @@
         $('#payMember').val(String($(this).data('member'))).trigger('change');
         bootstrap.Modal.getOrCreateInstance(modal).show();
     });
-    @if($errors->any() && old('reference'))
+    @if($errors->any() && old('payment_date'))
         bootstrap.Modal.getOrCreateInstance(modal).show();
     @endif
 })();

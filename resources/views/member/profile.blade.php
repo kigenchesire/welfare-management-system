@@ -9,7 +9,7 @@
                 <dl class="dl-grid">
                     <dt>Member number</dt><dd>{{ $member->member_no }}</dd>
                     <dt>Full name</dt><dd>{{ $member->full_name }}</dd>
-                    <dt>National ID</dt><dd>{{ $member->national_id }}</dd>
+                    <dt>National ID</dt><dd>{{ $member->national_id ?: '-' }}</dd>
                     <dt>Mobile number</dt><dd>{{ $member->phone }}</dd>
                     <dt>Email</dt><dd>{{ $member->email ?: '-' }}</dd>
                     <dt>Residential address</dt><dd>{{ $member->residential_address ?: '-' }}</dd>

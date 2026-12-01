@@ -55,14 +55,26 @@ class MembershipTest extends TestCase
         $this->assertDatabaseHas('notifications', ['user_id' => $secretary->id, 'type' => 'registration']);
     }
 
-    public function test_duplicate_national_id_is_rejected(): void
+    public function test_duplicate_phone_is_rejected_in_any_format(): void
     {
-        $this->requirePublicWebsite();
         $existing = $this->activeMember();
-        $this->post('/register', [
-            'full_name' => 'Someone Else', 'national_id' => $existing->national_id, 'phone' => '0700000001', 'agree' => '1',
-        ])->assertSessionHasErrors('national_id');
-        $this->assertSame(1, Member::where('national_id', $existing->national_id)->count());
+        $international = '+254'.substr($existing->phone, 1); // 07.. stored, +2547.. typed
+        $this->actingAs($this->staff('Secretary'))->post(route('members.store'), [
+            'full_name' => 'Someone Else', 'phone' => $international, 'registration_date' => now()->toDateString(),
+        ])->assertSessionHasErrors('phone');
+        $this->assertSame(1, Member::where('full_name', $existing->full_name)->count());
+        $this->assertDatabaseMissing('members', ['full_name' => 'Someone Else']);
+    }
+
+    public function test_national_id_is_optional(): void
+    {
+        $secretary = $this->staff('Secretary');
+        foreach (['0733000001', '0733000002'] as $i => $phone) {
+            $this->actingAs($secretary)->post(route('members.store'), [
+                'full_name' => 'No ID '.$i, 'phone' => $phone, 'national_id' => '', 'registration_date' => now()->toDateString(),
+            ])->assertSessionHasNoErrors();
+        }
+        $this->assertSame(2, Member::whereNull('national_id')->where('full_name', 'like', 'No ID%')->count());
     }
 
     public function test_beneficiary_limits_on_registration(): void
@@ -97,9 +109,13 @@ class MembershipTest extends TestCase
         $this->assertDatabaseHas('audit_logs', ['action' => 'member.approved', 'auditable_id' => $member->id]);
         $this->assertDatabaseHas('sms_logs', ['member_id' => $member->id, 'category' => 'credentials']);
 
-        // The member can now sign in with National ID or phone.
+        // The member signs in with the phone number, in any format.
+        $this->assertSame('+254722000000', $member->user->username);
         auth()->logout();
-        $this->post('/login', ['login' => '87654321', 'password' => '123456'])->assertRedirect(route('dashboard'));
+        $this->post('/login', ['login' => '0722 000 000', 'password' => '123456'])->assertRedirect(route('dashboard'));
+        $this->assertAuthenticatedAs($member->user);
+        auth()->logout();
+        $this->post('/login', ['login' => '+254722000000', 'password' => '123456'])->assertRedirect(route('dashboard'));
         $this->assertAuthenticatedAs($member->user);
     }
 

@@ -1,0 +1,110 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Document;
+use App\Models\Payment;
+use App\Models\SmsLog;
+use App\Services\SmsService;
+use App\Support\Settings;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
+use Tests\TestCase;
+
+class ResourcesAndSmsTest extends TestCase
+{
+    public function test_deposit_without_reference_uses_receipt_number(): void
+    {
+        $m = $this->activeMember();
+        foreach ([1, 2] as $i) {
+            $this->actingAs($this->staff('Treasurer'))->post(route('payments.store'), [
+                'member_id' => $m->id, 'amount' => 500, 'payment_date' => now()->toDateString(),
+            ])->assertSessionHasNoErrors();
+        }
+        $payments = Payment::orderBy('id')->get();
+        $this->assertCount(2, $payments);
+        foreach ($payments as $p) {
+            $this->assertSame($p->receipt_no, $p->reference);
+        }
+        $this->assertEquals(1000, (float) $m->wallet->fresh()->balance);
+    }
+
+    private function enableSms(): void
+    {
+        Settings::set('sms_enabled', '1');
+        Settings::set('sms_api_url', 'https://sms.test/send');
+        Settings::set('sms_api_key', 'key');
+        Http::fake(['*' => Http::response(['SMSMessageData' => ['Recipients' => [['statusCode' => 101, 'messageId' => 'x']]]])]);
+    }
+
+    public function test_sms_is_blocked_when_annual_limit_is_reached(): void
+    {
+        $this->enableSms();
+        Settings::set('sms_annual_limit', '2');
+        $sms = app(SmsService::class);
+
+        $this->assertSame('sent', $sms->send('0711000001', 'One', 'test')->status);
+        $this->assertSame('sent', $sms->send('0711000002', 'Two', 'test')->status);
+        $third = $sms->send('0711000003', 'Three', 'test');
+        $this->assertSame('blocked', $third->status);
+        Http::assertSentCount(2);
+
+        $q = SmsService::quota();
+        $this->assertSame(2, $q['used']);
+        $this->assertSame(0, $q['remaining']);
+    }
+
+    public function test_sms_is_blocked_after_expiry_date(): void
+    {
+        $this->enableSms();
+        Settings::set('sms_year_expiry', now()->subDay()->toDateString());
+        $this->assertSame('blocked', app(SmsService::class)->send('0711000001', 'Hi', 'test')->status);
+        Http::assertNothingSent();
+
+        Settings::set('sms_year_expiry', now()->addMonth()->toDateString());
+        $this->assertSame('sent', app(SmsService::class)->send('0711000001', 'Hi', 'test')->status);
+    }
+
+    public function test_sms_logs_page_shows_usage_cards(): void
+    {
+        SmsLog::create(['phone' => '+254711000001', 'message' => 'x', 'category' => 'test', 'status' => 'sent', 'provider' => 'africastalking']);
+        $this->actingAs($this->admin())->get(route('sms.logs'))->assertOk()
+            ->assertSee('Annual limit')->assertSee('5,000')->assertSee('Sent SMS by month');
+    }
+
+    public function test_chairperson_uploads_and_every_member_can_read_resources(): void
+    {
+        Storage::fake('local');
+        $chair = $this->staff('Chairperson');
+
+        $this->actingAs($chair)->post(route('resources.store'), [
+            'title' => 'Group Constitution', 'category' => 'constitution',
+            'file' => UploadedFile::fake()->create('constitution.pdf', 120, 'application/pdf'),
+        ])->assertRedirect(route('resources.index'))->assertSessionHasNoErrors();
+        $doc = Document::firstOrFail();
+        Storage::disk('local')->assertExists($doc->path);
+
+        // Not a PDF: refused.
+        $this->actingAs($chair)->post(route('resources.store'), [
+            'title' => 'Photo', 'category' => 'other', 'file' => UploadedFile::fake()->image('x.jpg'),
+        ])->assertSessionHasErrors('file');
+
+        $member = $this->activeMember();
+        $this->actingAs($member->user)->get(route('resources.index'))->assertOk()->assertSee('Group Constitution');
+        $this->actingAs($member->user)->get(route('resources.show', $doc))->assertOk();
+        $this->actingAs($member->user)->post(route('resources.store'), ['title' => 'X', 'category' => 'other'])->assertForbidden();
+        $this->actingAs($member->user)->delete(route('resources.destroy', $doc))->assertForbidden();
+
+        $this->actingAs($member->user)->get(route('resources.index'))->assertDontSee('Upload document');
+        $this->actingAs($this->admin())->get(route('resources.index'))->assertOk()->assertSee('Upload document');
+        $this->actingAs($this->admin())->delete(route('resources.destroy', $doc))->assertRedirect();
+        $this->assertSame(0, Document::count());
+        Storage::disk('local')->assertMissing($doc->path);
+    }
+
+    public function test_resources_require_sign_in(): void
+    {
+        $this->get(route('resources.index'))->assertRedirect(route('login'));
+    }
+}

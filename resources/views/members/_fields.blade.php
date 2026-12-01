@@ -5,12 +5,13 @@
         <input type="text" class="form-control @error('full_name') is-invalid @enderror" id="full_name" name="full_name" value="{{ old('full_name', $member->full_name ?? '') }}" required maxlength="150">
     </div>
     <div class="col-md-6">
-        <label class="form-label" for="national_id">National ID number <span class="text-danger">*</span></label>
-        <input type="text" class="form-control @error('national_id') is-invalid @enderror" id="national_id" name="national_id" value="{{ old('national_id', $member->national_id ?? '') }}" required maxlength="30">
-    </div>
-    <div class="col-md-6">
         <label class="form-label" for="phone">Mobile number <span class="text-danger">*</span></label>
         <input type="tel" class="form-control @error('phone') is-invalid @enderror" id="phone" name="phone" value="{{ old('phone', $member->phone ?? '') }}" required maxlength="20" placeholder="07XX XXX XXX">
+        <div class="form-text">Used as the member's login username. Must be unique.</div>
+    </div>
+    <div class="col-md-6">
+        <label class="form-label" for="national_id">National ID number <span class="text-muted small">(optional)</span></label>
+        <input type="text" class="form-control @error('national_id') is-invalid @enderror" id="national_id" name="national_id" value="{{ old('national_id', $member->national_id ?? '') }}" maxlength="30">
     </div>
     <div class="col-md-6">
         <label class="form-label" for="email">Email address <span class="text-muted small">(optional)</span></label>

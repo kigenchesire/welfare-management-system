@@ -100,3 +100,31 @@ div.dataTables_wrapper .row { --bs-gutter-x: .5rem; }
     .print-only { display: block !important; }
 }
 .print-only { display: none; }
+
+/* ---------- Page loader ---------- */
+.page-loader-bar {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 2000;
+    background: linear-gradient(90deg, var(--brand), var(--brand-2, var(--brand)));
+    box-shadow: 0 0 8px color-mix(in srgb, var(--brand) 60%, transparent);
+    opacity: 0; transition: width .25s ease, opacity .3s ease; pointer-events: none;
+}
+.page-loader-bar.active { opacity: 1; }
+.page-loader-overlay {
+    position: fixed; inset: 0; z-index: 1990; display: flex; align-items: center; justify-content: center;
+    background: rgba(245, 247, 246, .55); backdrop-filter: blur(1px);
+    opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility .2s;
+}
+.page-loader-overlay.active { opacity: 1; visibility: visible; }
+.page-loader-spinner {
+    width: 42px; height: 42px; border-radius: 50%;
+    border: 3px solid color-mix(in srgb, var(--brand) 18%, transparent); border-top-color: var(--brand);
+    animation: page-loader-spin .7s linear infinite;
+}
+@keyframes page-loader-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .page-loader-spinner { animation-duration: 2s; } }
+@media print { .page-loader-bar, .page-loader-overlay { display: none !important; } }
+
+/* ---------- Resources & SMS cards ---------- */
+.resource-icon { width: 46px; height: 46px; flex: 0 0 46px; border-radius: .5rem; display: flex; align-items: center; justify-content: center; background: #fdecec; color: #c0392b; font-size: 1.4rem; }
+.resource-card .min-w-0 { min-width: 0; }
+.sms-month-card { border-left: 3px solid var(--brand); }

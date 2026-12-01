@@ -40,7 +40,7 @@
                 <dl class="dl-grid">
                     <dt>Member</dt><dd>{{ $invoice->member->full_name }}</dd>
                     <dt>Member No</dt><dd>{{ $invoice->member->member_no }}</dd>
-                    <dt>National ID</dt><dd>{{ $invoice->member->national_id }}</dd>
+                    <dt>Phone</dt><dd>{{ $invoice->member->phone }}</dd>
                     @if($invoice->welfareCase)
                         <dt>Case reference</dt><dd>{{ $invoice->welfareCase->case_no }}</dd>
                     @endif

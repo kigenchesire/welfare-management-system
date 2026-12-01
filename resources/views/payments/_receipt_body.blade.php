@@ -15,7 +15,7 @@
 </table>
 <table style="width:100%; border-collapse: collapse; font-size: 13px;" class="table">
     <tr><td style="padding:6px 0; color:#666; width: 40%;">Received from</td><td style="padding:6px 0;"><strong>{{ $payment->member->full_name }}</strong></td></tr>
-    <tr><td style="padding:6px 0; color:#666;">Member No / National ID</td><td style="padding:6px 0;">{{ $payment->member->member_no }} / {{ $payment->member->national_id }}</td></tr>
+    <tr><td style="padding:6px 0; color:#666;">Member No / Phone</td><td style="padding:6px 0;">{{ $payment->member->member_no }} / {{ $payment->member->phone }}</td></tr>
     <tr><td style="padding:6px 0; color:#666;">Amount</td><td style="padding:6px 0; font-size: 16px;"><strong>{{ money($payment->amount) }}</strong></td></tr>
     @if($payment->transaction_cost !== null)<tr><td style="padding:6px 0; color:#666;">Transaction cost</td><td style="padding:6px 0;">{{ money($payment->transaction_cost) }} <span style="color:#888;">(not credited to wallet)</span></td></tr>@endif
     @if($payment->welfareCase)<tr><td style="padding:6px 0; color:#666;">Paid towards case</td><td style="padding:6px 0;">{{ $payment->welfareCase->case_no }} ({{ $payment->welfareCase->deceased_name }})</td></tr>@endif
