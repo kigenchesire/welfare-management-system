@@ -14,6 +14,7 @@ class WalletTransaction extends Model
         'refund' => 'Refund',
         'adjustment' => 'Adjustment',
         'reversal' => 'Reversal',
+        'opening_balance' => 'Opening balance',
     ];
 
     protected $fillable = [

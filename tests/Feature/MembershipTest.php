@@ -110,7 +110,7 @@ class MembershipTest extends TestCase
         $this->assertDatabaseHas('sms_logs', ['member_id' => $member->id, 'category' => 'credentials']);
 
         // The member signs in with the phone number, in any format.
-        $this->assertSame('+254722000000', $member->user->username);
+        $this->assertSame('0722000000', $member->user->username);
         auth()->logout();
         $this->post('/login', ['login' => '0722 000 000', 'password' => '123456'])->assertRedirect(route('dashboard'));
         $this->assertAuthenticatedAs($member->user);

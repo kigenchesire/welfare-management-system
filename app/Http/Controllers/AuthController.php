@@ -37,10 +37,11 @@ class AuthController extends Controller
         // Sign in with phone number (members' username), username or email.
         // Phone numbers match in any format: 0712 345 678, 712345678 or +254712345678.
         $login = trim($data['login']);
-        $phone = preg_match('/^\+?[0-9 ]{9,15}$/', $login) ? SmsService::normalizePhone($login) : null;
+        $isPhone = (bool) preg_match('/^\+?[0-9 ]{9,15}$/', $login);
+        $variants = $isPhone ? array_values(array_unique(array_filter([SmsService::localPhone($login), SmsService::normalizePhone($login)]))) : [];
         $user = User::where('username', $login)->orWhere('email', $login)->orWhere('phone', $login)
-            ->when($phone, fn ($q) => $q->orWhere('username', $phone))
-            ->orderByRaw('CASE WHEN username = ? THEN 0 ELSE 1 END', [$phone ?? $login])
+            ->when($variants, fn ($q) => $q->orWhereIn('username', $variants))
+            ->orderByRaw('CASE WHEN username = ? THEN 0 ELSE 1 END', [$variants[0] ?? $login])
             ->first();
 
         if (! $user || ! Hash::check($data['password'], $user->password)) {

@@ -30,8 +30,9 @@ class SettingDefinitions
             'email' => ['general', 'text', 'Email address', 'info@luxuriouswelfare.org'],
             'phone' => ['general', 'text', 'Phone number', '+254 700 000 000'],
             'website_url' => ['general', 'text', 'Website URL', ''],
-            'primary_color' => ['general', 'color', 'Primary colour', '#1f6f5c'],
-            'secondary_color' => ['general', 'color', 'Secondary colour', '#c89b3c'],
+            'primary_color' => ['general', 'color', 'Primary colour (blue)', '#23395d'],
+            'secondary_color' => ['general', 'color', 'Secondary colour (gold)', '#b8923a'],
+            'accent_color' => ['general', 'color', 'Accent colour (pink)', '#c4607d'],
             'logo' => ['general', 'image', 'Official logo', ''],
             'favicon' => ['general', 'image', 'Favicon', ''],
 

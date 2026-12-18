@@ -10,6 +10,9 @@ class Member extends Model
 {
     use SoftDeletes;
 
+    /** status_reason given to members imported without a mobile number (they have no login yet). */
+    public const NO_PHONE_FLAG = 'No mobile number - add one to create their login.';
+
     public const STATUSES = [
         'pending' => 'Pending',
         'active' => 'Active',
@@ -46,10 +49,21 @@ class Member extends Model
         return self::STATUSES[$this->status] ?? ucfirst($this->status);
     }
 
-    /** The member's login username: their phone number in international format (+2547XXXXXXXX). */
+    /** The member's login username: their phone number as stored (07XXXXXXXX). */
     public function getLoginUsernameAttribute(): ?string
     {
-        return SmsService::normalizePhone($this->phone);
+        return SmsService::localPhone($this->phone);
+    }
+
+    /** Phones are always stored as 07XXXXXXXX (foreign numbers keep their +country code). */
+    public function setPhoneAttribute($value): void
+    {
+        $this->attributes['phone'] = SmsService::localPhone($value);
+    }
+
+    public function scopeWithoutPhone($q)
+    {
+        return $q->where(fn ($q) => $q->whereNull('phone')->orWhere('phone', ''));
     }
 
     /** Empty National ID is stored as NULL so several members may leave it out. */

@@ -56,34 +56,12 @@ class MemberService
                 throw ValidationException::withMessages(['member' => 'Only pending registrations can be approved.']);
             }
 
-            $username = $member->login_username;
-            if (! $username) {
-                throw ValidationException::withMessages(['member' => 'The member needs a valid phone number before approval.']);
-            }
-            $user = User::withTrashed()->where('username', $username)->first();
-            if ($user && $user->member && $user->member->id !== $member->id) {
-                throw ValidationException::withMessages(['member' => 'A login account with this phone number already exists.']);
-            }
-            $emailTaken = $member->email && User::where('email', $member->email)->when($user, fn ($q) => $q->where('id', '!=', $user->id))->exists();
-
-            $user ??= new User();
-            $user->fill([
-                'name' => $member->full_name,
-                'username' => $username,
-                'email' => $emailTaken ? null : $member->email,
-                'phone' => $member->phone,
-                'password' => User::DEFAULT_PASSWORD,
-                'is_active' => true,
-                'must_change_password' => true,
-            ]);
-            $user->deleted_at = null;
-            $user->save();
-            $user->assignRole('Member');
+            $user = $this->buildLogin($member);
 
             $prefix = Settings::get('member_no_prefix', 'M');
             $member->update([
                 'user_id' => $user->id,
-                'member_no' => $prefix.str_pad((string) $member->id, 4, '0', STR_PAD_LEFT),
+                'member_no' => $member->member_no ?: $prefix.str_pad((string) $member->id, 4, '0', STR_PAD_LEFT),
                 'status' => 'active',
                 'approved_by' => auth()->id(),
                 'approved_at' => now(),
@@ -104,6 +82,61 @@ class MemberService
         }
 
         return $member;
+    }
+
+    /**
+     * Give an active member without a login (e.g. imported with no phone number) their
+     * account once a phone number has been added, and SMS them the login details.
+     */
+    public function createLoginFor(Member $member): ?User
+    {
+        if ($member->user_id || $member->status !== 'active' || ! $member->login_username) {
+            return null;
+        }
+        $user = DB::transaction(function () use ($member) {
+            $user = $this->buildLogin($member);
+            $member->update([
+                'user_id' => $user->id,
+                'status_reason' => $member->status_reason === Member::NO_PHONE_FLAG ? null : $member->status_reason,
+            ]);
+            AuditLogger::log('member.login_created', $member, null, ['user_id' => $user->id, 'username' => $user->username]);
+
+            return $user;
+        });
+        $this->sms->send($member->phone, $this->credentialsMessage($member->fresh()), 'credentials', $member);
+
+        return $user;
+    }
+
+    /** Create (or revive) the member's login account: username = phone (07XXXXXXXX), password 123456. */
+    private function buildLogin(Member $member): User
+    {
+        $username = $member->login_username;
+        if (! $username) {
+            throw ValidationException::withMessages(['member' => 'The member needs a valid phone number before a login can be created.']);
+        }
+        $variants = array_values(array_unique(array_filter([$username, SmsService::normalizePhone($member->phone)])));
+        $user = User::withTrashed()->whereIn('username', $variants)->first();
+        if ($user && $user->member && $user->member->id !== $member->id) {
+            throw ValidationException::withMessages(['member' => 'A login account with this phone number already exists.']);
+        }
+        $emailTaken = $member->email && User::where('email', $member->email)->when($user, fn ($q) => $q->where('id', '!=', $user->id))->exists();
+
+        $user ??= new User();
+        $user->fill([
+            'name' => $member->full_name,
+            'username' => $username,
+            'email' => $emailTaken ? null : $member->email,
+            'phone' => $member->phone,
+            'password' => User::DEFAULT_PASSWORD,
+            'is_active' => true,
+            'must_change_password' => true,
+        ]);
+        $user->deleted_at = null;
+        $user->save();
+        $user->assignRole('Member');
+
+        return $user;
     }
 
     public function reject(Member $member, string $reason): void

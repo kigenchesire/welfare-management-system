@@ -16,7 +16,7 @@ class PwaController extends Controller
 
     public function manifest()
     {
-        $theme = $this->color('primary_color', '#1f6f5c');
+        $theme = $this->color('primary_color', '#23395d');
         $name = Settings::get('group_name', config('app.name'));
 
         $icons = [];
@@ -82,7 +82,7 @@ class PwaController extends Controller
     {
         $img = imagecreatetruecolor($size, $size);
         imagesavealpha($img, true);
-        [$r, $g, $b] = $this->rgb($this->color('primary_color', '#1f6f5c'));
+        [$r, $g, $b] = $this->rgb($this->color('primary_color', '#23395d'));
         $brand = imagecolorallocate($img, $r, $g, $b);
         $white = imagecolorallocate($img, 255, 255, 255);
 

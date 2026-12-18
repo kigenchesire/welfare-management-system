@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="{{ $s['primary_color'] ?: '#1f6f5c' }}">
+    <meta name="theme-color" content="{{ $s['primary_color'] ?: '#23395d' }}">
     <title>Offline | {{ $s['group_name'] }}</title>
     {{-- Self-contained: this page is shown when there is no connection, so it loads nothing else. --}}
     <style>
@@ -14,7 +14,7 @@
         .icon { width: 72px; height: 72px; border-radius: 18px; margin: 0 auto 16px; display: block; }
         h1 { font-size: 1.2rem; margin: 0 0 8px; }
         p { color: #5b6773; font-size: .95rem; line-height: 1.5; margin: 0 0 20px; }
-        button { background: {{ $s['primary_color'] ?: '#1f6f5c' }}; color: #fff; border: 0; border-radius: 8px; padding: 10px 22px; font-size: 1rem; cursor: pointer; }
+        button { background: {{ $s['primary_color'] ?: '#23395d' }}; color: #fff; border: 0; border-radius: 8px; padding: 10px 22px; font-size: 1rem; cursor: pointer; }
     </style>
 </head>
 <body>

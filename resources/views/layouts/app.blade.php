@@ -72,12 +72,12 @@
             </div>
         @endif
 
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div class="page-head d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
             <div>
                 <h1 class="page-title">@yield('title')</h1>
                 @hasSection('subtitle')<div class="text-muted small">@yield('subtitle')</div>@endif
             </div>
-            <div class="d-flex flex-wrap gap-2 no-print">@yield('actions')</div>
+            <div class="page-actions d-flex flex-wrap gap-2 no-print">@yield('actions')</div>
         </div>
 
         @include('partials.alerts')
@@ -94,7 +94,7 @@
 <script src="https://cdn.jsdelivr.net/npm/datatables.net@1.13.8/js/jquery.dataTables.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/datatables.net-bs5@1.13.8/js/dataTables.bootstrap5.min.js"></script>
 @stack('scripts-before')
-<script src="{{ asset('js/app.js') }}?v=3"></script>
+<script src="{{ asset('js/app.js') }}?v=4"></script>
 @stack('scripts')
 </body>
 </html>

@@ -1,0 +1,2117 @@
+{
+  "summary": {
+    "Source": "Lugz_Welfare_Forms.pdf - Lanet Luxurious Welfare Group (SurveyHeart printouts)",
+    "Pages in PDF": 122,
+    "Unique members": 111,
+    "Members flagged 'Needs Check'": 0,
+    "Duplicate pages removed": "Pages 3, 5 and 109 (identical repeats of pages 2, 4 and 108)",
+    "Phone format": "Kenyan numbers converted to +254 format; one Swedish number (+46) on Thomas Kinyua Kamande",
+    "Text": "Capitalisation tidied; obvious typos fixed and each one listed in 'Corrections Made'",
+    "Spouse / Children": "Where the form did not label who is the spouse, the first adult name is taken as spouse (or names placed under Children) and the row is flagged",
+    "Members with a membership no. (two names matched the balances list)": 124,
+    "Total actual balance of matched members (KES)": 30200,
+    "Membership no. left blank": "Members with no exact two-name match on the Oct 2026 balances list (spelling differences and the 2 possible 'Joseph Mwangi' forms are left blank until confirmed)"
+  },
+  "total_members": 124,
+  "members": [
+    {
+      "membership_no": 1,
+      "actual_balance_kes": 1250,
+      "name_on_balances_list": "Jude Kambo",
+      "form_no": 63,
+      "full_name": "Jude Kambo",
+      "spouse": "Sophia Wanjiku",
+      "children": [
+        "Lawrence M. Nganga",
+        "Teresia Wanjiru"
+      ],
+      "mobile_number": "+254721842696",
+      "parents_in_laws": "Teresia Wanjiru",
+      "residential_address": "Lanet, Umoja 2",
+      "alternative_contact": "David Mwangi Kimani"
+    },
+    {
+      "membership_no": 2,
+      "actual_balance_kes": 100,
+      "name_on_balances_list": "Stephen Kihara",
+      "form_no": 37,
+      "full_name": "Steve Kihara",
+      "spouse": "Martha Kamau",
+      "children": [
+        "Wayne Kihara",
+        "Njambi Wanyaga",
+        "Dylan Kamau"
+      ],
+      "mobile_number": "+254720677261",
+      "parents_in_laws": "Geoffrey Kihara / Jane Njambi; John Kamau / Jane Muthua",
+      "residential_address": "Githioro, Lanet",
+      "alternative_contact": "+254722126371"
+    },
+    {
+      "membership_no": 3,
+      "actual_balance_kes": 150,
+      "name_on_balances_list": "Wambugu Exotic",
+      "form_no": 45,
+      "full_name": "Haron Wambugu Gathua",
+      "spouse": "Veronica / Njeri",
+      "children": [
+        "Marion",
+        "Brayan",
+        "Pauline",
+        "Shantel",
+        "Adrian",
+        "Jayden",
+        "Diana",
+        "Kyla"
+      ],
+      "mobile_number": "+254729530900",
+      "parents_in_laws": "Wanjiku",
+      "residential_address": "Lanet",
+      "alternative_contact": "+254710480851"
+    },
+    {
+      "membership_no": 5,
+      "actual_balance_kes": 1450,
+      "name_on_balances_list": "Zachary chege",
+      "form_no": 1,
+      "full_name": "Zachary Gikomi Chege",
+      "spouse": "Margaret Wanjiru Mungai",
+      "children": [
+        "Erick Gikomi",
+        "David Mungai",
+        "Peter Muchiri",
+        "Kennedy Kuria",
+        "Livingstone Edward Kamau",
+        "Nickson Gikomi",
+        "Queen Nyanji"
+      ],
+      "mobile_number": "+254722703282",
+      "parents_in_laws": "Teresia Nyanji",
+      "residential_address": "Umoja 2 Centre",
+      "alternative_contact": "+254710373345"
+    },
+    {
+      "membership_no": 6,
+      "actual_balance_kes": 0,
+      "name_on_balances_list": "Alex Njagi",
+      "form_no": 83,
+      "full_name": "Alex Kariuki Njagi",
+      "spouse": "Margaret Wairimu Njaria",
+      "children": [
+        "Barrack Macharia Kariuki",
+        "Evans Mugi Kariuki",
+        "Nick Andrew Njaria Kariuki",
+        "Noel Ndegwa Kariuki"
+      ],
+      "mobile_number": "+254712959663",
+      "parents_in_laws": "Cyrus Njagi Njue; Margaret Njeri Njagi; Margaret Wairimu Maina",
+      "residential_address": "Lanet Modern",
+      "alternative_contact": "+254759694981"
+    },
+    {
+      "membership_no": 7,
+      "actual_balance_kes": 1150,
+      "name_on_balances_list": "Peter nganga",
+      "form_no": 103,
+      "full_name": "Peter Ng'ang'a",
+      "spouse": "Eddah Wangui Ng'ang'a",
+      "children": [
+        "Celyne Njeri Ng'ang'a",
+        "Cyril Muchai Ng'ang'a"
+      ],
+      "mobile_number": "+254710249383",
+      "parents_in_laws": "Patricia Njeri Muchai; Nelius Wangechi Kimani",
+      "residential_address": "Lanet - Kariminu",
+      "alternative_contact": "+254716613343"
+    },
+    {
+      "membership_no": 8,
+      "actual_balance_kes": 1400,
+      "name_on_balances_list": "Janice njoki",
+      "form_no": 93,
+      "full_name": "Janice Njoki Mburu",
+      "spouse": null,
+      "children": [
+        "Nicole Stacy Nyambura",
+        "Nigel Ephy Mburu"
+      ],
+      "mobile_number": "+254722457099",
+      "parents_in_laws": "Eliud Mburu Karuna; Priscilla Nyambura Mburu",
+      "residential_address": "Jambo, Lanet",
+      "alternative_contact": "+254784457099; +254708797734; +254721363475; +254723466747; +254791280001"
+    },
+    {
+      "membership_no": 9,
+      "actual_balance_kes": 1250,
+      "name_on_balances_list": "Kamsoso",
+      "form_no": 9,
+      "full_name": "Mary Muthoni Waguthi",
+      "spouse": null,
+      "children": [
+        "Thierry Henry Maina"
+      ],
+      "mobile_number": "+254722835888",
+      "parents_in_laws": "Lucy Waguthi Maina",
+      "residential_address": "Mwariki C",
+      "alternative_contact": "+254756756757"
+    },
+    {
+      "membership_no": 10,
+      "actual_balance_kes": 200,
+      "name_on_balances_list": "Richard wachira",
+      "form_no": 87,
+      "full_name": "Richard King'ong'o Wachira",
+      "spouse": "Caroline Wambui",
+      "children": [
+        "Peter Wachira King'ong'o",
+        "Jane Muthoni King'ong'o",
+        "Elsie Wamaitha King'ong'o",
+        "Sheena M. King'ong'o"
+      ],
+      "mobile_number": "+254720868029",
+      "parents_in_laws": "Peter Wachira King'ong'o; Lucy Muthoni Wachira; Josephine Wamaitha",
+      "residential_address": "Lanet",
+      "alternative_contact": "+254707791025"
+    },
+    {
+      "membership_no": 11,
+      "actual_balance_kes": 2900,
+      "name_on_balances_list": "Elizabeth kariuki",
+      "form_no": 52,
+      "full_name": "Elizabeth Kariuki",
+      "spouse": "Patrick Kingi",
+      "children": [
+        "Ashley Kingi",
+        "Brandon Kingi"
+      ],
+      "mobile_number": "+254721527126",
+      "parents_in_laws": "Abija Wanjiru; James Kariuki",
+      "residential_address": "Lanet Kangema",
+      "alternative_contact": "+254728239692"
+    },
+    {
+      "membership_no": 12,
+      "actual_balance_kes": -800,
+      "name_on_balances_list": "Duncan irungu",
+      "form_no": 47,
+      "full_name": "Duncan Irungu",
+      "spouse": "Lilian Waithera",
+      "children": [
+        "Alex Irungu",
+        "JoyJanet Wambui",
+        "Brandon Njoroge"
+      ],
+      "mobile_number": "+254722934200",
+      "parents_in_laws": "Mary Wambui; Phillip Njoroge; Lucy Wanjiku",
+      "residential_address": "Nakuru / Lanet 1927",
+      "alternative_contact": "+254705129000"
+    },
+    {
+      "membership_no": 13,
+      "actual_balance_kes": 150,
+      "name_on_balances_list": "Bedan yongi",
+      "form_no": 49,
+      "full_name": "Bedan Yongi",
+      "spouse": "Mary Nyokabi",
+      "children": [
+        "Michelle Wairimu",
+        "Melatiah Njeri",
+        "Myles Njaramba",
+        "Kendrick Mwangi"
+      ],
+      "mobile_number": "+254724476553",
+      "parents_in_laws": "Margaret Wairimu; John Njaramba; Purity Njeri; Simon Njuguna",
+      "residential_address": "Behind Methodist Schools",
+      "alternative_contact": "+254721954860"
+    },
+    {
+      "membership_no": 14,
+      "actual_balance_kes": 750,
+      "name_on_balances_list": "Samuel Maina",
+      "form_no": 14,
+      "full_name": "Samwel Maina Muthaitia",
+      "spouse": "Esther Beth Nyambura Gachie",
+      "children": [
+        "Marylyne Wambui Maina",
+        "Shannel Wanjiku Maina",
+        "Alvin Muya Maina"
+      ],
+      "mobile_number": "+254724774067",
+      "parents_in_laws": "Eunice Wambui Muthaitia; Priscilla Wanjiku Gachie",
+      "residential_address": "Lanet - Kangema",
+      "alternative_contact": "+254703835533"
+    },
+    {
+      "membership_no": 15,
+      "actual_balance_kes": 250,
+      "name_on_balances_list": "Rose Waithera",
+      "form_no": 55,
+      "full_name": "Rose Waithera Njoroge",
+      "spouse": "John Njehia",
+      "children": [
+        "Peter Gicheha",
+        "Teresa Destiny",
+        "Debra Wambui"
+      ],
+      "mobile_number": "+254723287131",
+      "parents_in_laws": "Father: John Njoroge; Mother: Mary Wambui; Mother-in-law: Lydia Muthoni Gicheha",
+      "residential_address": "Lanet Kamfam",
+      "alternative_contact": "+254712462437"
+    },
+    {
+      "membership_no": 16,
+      "actual_balance_kes": 600,
+      "name_on_balances_list": "Pauline kagiri",
+      "form_no": 8,
+      "full_name": "Pauline Kagiri",
+      "spouse": "Daniel Kagiri",
+      "children": [
+        "Lewis",
+        "Claire",
+        "Shelley"
+      ],
+      "mobile_number": "+254723258134",
+      "parents_in_laws": "Beth Wanjiku; Godfrey Nganga; Lucy Mumbi",
+      "residential_address": "7 Nyahururu",
+      "alternative_contact": "+254720146333"
+    },
+    {
+      "membership_no": 18,
+      "actual_balance_kes": -100,
+      "name_on_balances_list": "Patrick mahugu",
+      "form_no": 59,
+      "full_name": "Patrick Mahugu",
+      "spouse": "Mary Njeri",
+      "children": [
+        "Briannah Wanjiru"
+      ],
+      "mobile_number": "+254780997782",
+      "parents_in_laws": "Charles Mahugu; Mary Mahugu; David Nderitu; Hannah Nderitu",
+      "residential_address": "Nakuru",
+      "alternative_contact": "+254724719542"
+    },
+    {
+      "membership_no": 19,
+      "actual_balance_kes": -750,
+      "name_on_balances_list": "Samuel gacheru",
+      "form_no": 22,
+      "full_name": "Samuel Muraya Gacheru",
+      "spouse": "Grace Kamau Muraya",
+      "children": [
+        "Kelvin Muraya",
+        "Jane Muraya"
+      ],
+      "mobile_number": "+254722734416",
+      "parents_in_laws": "Jane Kamene Gacheru & Joseph Gacheru Maina",
+      "residential_address": "1786, Nakuru",
+      "alternative_contact": "+254721455148"
+    },
+    {
+      "membership_no": 20,
+      "actual_balance_kes": 550,
+      "name_on_balances_list": "Johnson konah",
+      "form_no": 82,
+      "full_name": "Johnson Kariuki Konah",
+      "spouse": "Veronicah Wanjiru Njenga",
+      "children": [
+        "Grace Wangari",
+        "James Kang'ethe",
+        "Victor Njenga"
+      ],
+      "mobile_number": "+254720756386",
+      "parents_in_laws": "Deceased",
+      "residential_address": "Lanet Umoja 2",
+      "alternative_contact": "+254726300606"
+    },
+    {
+      "membership_no": 21,
+      "actual_balance_kes": 2300,
+      "name_on_balances_list": "Gichangi Wotuko",
+      "form_no": 68,
+      "full_name": "Gichangi Wotuko",
+      "spouse": "Mary Njeri Gichangi",
+      "children": [
+        "Beatrice Muthoni",
+        "Doris Wanjira",
+        "Christina Wangechi",
+        "Dennis Wotuko"
+      ],
+      "mobile_number": "+254720438567",
+      "parents_in_laws": "Deceased",
+      "residential_address": "Umoja 2 near Nakuru School",
+      "alternative_contact": "+254729772856"
+    },
+    {
+      "membership_no": 23,
+      "actual_balance_kes": 1000,
+      "name_on_balances_list": "Alex njeru",
+      "form_no": 36,
+      "full_name": "Alex Munene Njeru",
+      "spouse": "N/A",
+      "children": [
+        "N/A"
+      ],
+      "mobile_number": "+254702823256",
+      "parents_in_laws": "Ann Njeru; John Kareithi",
+      "residential_address": "Lanet, Kangema",
+      "alternative_contact": "+254784616655"
+    },
+    {
+      "membership_no": 24,
+      "actual_balance_kes": 750,
+      "name_on_balances_list": "Onesmus wainoga",
+      "form_no": 11,
+      "full_name": "Onesmus Kuria Wainoga",
+      "spouse": "Anne Njeri Maina",
+      "children": [
+        "Frank Wainoga Kuria",
+        "Pavel Maina Kuria",
+        "Matilda Wambui Kuria"
+      ],
+      "mobile_number": "+254727905322",
+      "parents_in_laws": "Naomi Wambui Wainoga; Paul Maina; Grace Wambui",
+      "residential_address": "Gilgil",
+      "alternative_contact": "+254734086085"
+    },
+    {
+      "membership_no": 26,
+      "actual_balance_kes": 1050,
+      "name_on_balances_list": "Joseph  Mwangi",
+      "form_no": 102,
+      "full_name": "Joseph Kibaki Mwangi",
+      "spouse": "Judy Wairimu Karuru",
+      "children": [
+        "Jaden Mwangi Kibaki",
+        "Adriel Mwangi Kibaki",
+        "Edward Thiongo Kibaki"
+      ],
+      "mobile_number": "+254729609450",
+      "parents_in_laws": "Jadiel Mwangi; Mary Mwangi",
+      "residential_address": "Nakuru, Lanet",
+      "alternative_contact": "Leshau in Nyandarua"
+    },
+    {
+      "membership_no": 27,
+      "actual_balance_kes": -1100,
+      "name_on_balances_list": "Peter Mungai",
+      "form_no": 21,
+      "full_name": "Peter Mungai",
+      "spouse": "Mary N. Mwangi",
+      "children": [
+        "Ian Ben Kiongo",
+        "Shawn Mwangi",
+        "Louis Kagenyo"
+      ],
+      "mobile_number": "+254710765509",
+      "parents_in_laws": "Benson Kiongo; Damaris Nyambura",
+      "residential_address": "Lanet - Kiamunyeki",
+      "alternative_contact": "+254710488938"
+    },
+    {
+      "membership_no": 28,
+      "actual_balance_kes": 750,
+      "name_on_balances_list": "Joseph Gichaga",
+      "form_no": 57,
+      "full_name": "Joseph Gichimu Gichaga",
+      "spouse": "Susan Wanjiru",
+      "children": [
+        "Virginia Wambui",
+        "Cecilia Wanjiru",
+        "Cate Nyokabi"
+      ],
+      "mobile_number": "+254718886169",
+      "parents_in_laws": "Virginia Wambui Macharia",
+      "residential_address": "Lanet Umoja 2",
+      "alternative_contact": "+254727942126"
+    },
+    {
+      "membership_no": 29,
+      "actual_balance_kes": 2150,
+      "name_on_balances_list": "Gitonga  Mutwiri",
+      "form_no": 118,
+      "full_name": "Gitonga Lawrence Mutwiri",
+      "spouse": "Emmy Seroney Gitonga",
+      "children": [
+        "Ian Mutuma Gitonga",
+        "Elvis Kemboi Gitonga",
+        "Elsie Kendi Gitonga"
+      ],
+      "mobile_number": "+254720360825",
+      "parents_in_laws": "David James Mutwiri; Hellen Muya Mutwiri; In-laws: Benjamin Nyebet Seroney, Jane Seroney",
+      "residential_address": "Lanet Muwa Estate",
+      "alternative_contact": "+254726147561"
+    },
+    {
+      "membership_no": 30,
+      "actual_balance_kes": 1100,
+      "name_on_balances_list": "Joseph Mungai",
+      "form_no": 48,
+      "full_name": "Joseph Emanuel Mungai",
+      "spouse": "Winnie Wanjiru Mungai",
+      "children": [
+        "Consolata Wanjiru Mungai",
+        "Roselyn Njoki Mungai",
+        "Moses King'e Mungai"
+      ],
+      "mobile_number": "+254721417901",
+      "parents_in_laws": "Deceased",
+      "residential_address": "Lanet Jambo (Teachers)",
+      "alternative_contact": "+254722558677"
+    },
+    {
+      "membership_no": 31,
+      "actual_balance_kes": 1450,
+      "name_on_balances_list": "Samuel Karanja",
+      "form_no": 79,
+      "full_name": "Samuel Mwangi Karanja",
+      "spouse": "Serah Njeri Mwangi",
+      "children": [
+        "Lydia Wanjiru Mwangi",
+        "Boniface Karanja Mwangi",
+        "Naomi Nyambura Mwangi",
+        "Lucy Waceke Mwangi",
+        "Esther Muthoni Mwangi"
+      ],
+      "mobile_number": "+254721791811",
+      "parents_in_laws": "Deceased",
+      "residential_address": "Lanet Umoja 2",
+      "alternative_contact": "+254707865633"
+    },
+    {
+      "membership_no": 32,
+      "actual_balance_kes": -600,
+      "name_on_balances_list": "Stephen wairimu",
+      "form_no": 101,
+      "full_name": "Stephen Muriithi Wairimu",
+      "spouse": "Ann Wanjiku",
+      "children": [
+        "Wairimu Muriithi",
+        "Arviss Wangari"
+      ],
+      "mobile_number": "+254729815338",
+      "parents_in_laws": "Monica Wairimu",
+      "residential_address": "Lanet - Nakuru",
+      "alternative_contact": "+254720339378 (wife)"
+    },
+    {
+      "membership_no": 33,
+      "actual_balance_kes": -250,
+      "name_on_balances_list": "Ann ndiritu",
+      "form_no": 41,
+      "full_name": "Ann Wahito Ndiritu",
+      "spouse": "Steve Mutua",
+      "children": [
+        "Martin M",
+        "George M",
+        "Ian M",
+        "Eric M",
+        "Frank M"
+      ],
+      "mobile_number": "+254721227857",
+      "parents_in_laws": "Ruth Gathoni; Jabeth Munga",
+      "residential_address": "Umoja 1, Lanet",
+      "alternative_contact": "+254722388166"
+    },
+    {
+      "membership_no": 34,
+      "actual_balance_kes": -2600,
+      "name_on_balances_list": "Mercy muchendu",
+      "form_no": 51,
+      "full_name": "Mercy Muthoni Muchendu",
+      "spouse": "Zacharia Mureithi Mbuthia",
+      "children": [
+        "Jane Muthoni",
+        "Maureen Wanjira",
+        "Alicia Njoki"
+      ],
+      "mobile_number": "+254716497084",
+      "parents_in_laws": "None",
+      "residential_address": "Lanet",
+      "alternative_contact": "+254785971580"
+    },
+    {
+      "membership_no": 35,
+      "actual_balance_kes": 100,
+      "name_on_balances_list": "Veronica wathiari",
+      "form_no": 7,
+      "full_name": "Veronica Nyambura Wathiari",
+      "spouse": "Single",
+      "children": [
+        "Jane Wanjiru",
+        "Precious Wanjiku",
+        "Collins Kamau"
+      ],
+      "mobile_number": "+254701475800",
+      "parents_in_laws": "Mum: Peninah Wanjiku; Dad: John Wathiari",
+      "residential_address": "Barnabas",
+      "alternative_contact": "+254710788246"
+    },
+    {
+      "membership_no": 38,
+      "actual_balance_kes": 1950,
+      "name_on_balances_list": "Julius kamande",
+      "form_no": 67,
+      "full_name": "Julius Maina Kamande",
+      "spouse": "Leah Mumbi",
+      "children": [
+        "Joseph Kamande",
+        "Sharleen Njeri",
+        "Damian Munene"
+      ],
+      "mobile_number": "+254725735712",
+      "parents_in_laws": "Joseph Kamande; Susanah Njeri; Peter Kareu; Anastacia Wamuyu",
+      "residential_address": "Umoja Baraka",
+      "alternative_contact": "+254735588128; +254721308989"
+    },
+    {
+      "membership_no": 39,
+      "actual_balance_kes": 1000,
+      "name_on_balances_list": "Rogers Kanea",
+      "form_no": 110,
+      "full_name": "Rogers Ndunu Kania",
+      "spouse": "Virginia Kirigo Ndunu",
+      "children": [
+        "Kelvin Kania Ndunu",
+        "Winne Wanjiku Ndunu",
+        "Isaac Ndiritu Ndunu",
+        "Nicholas Wambugu Ndunu"
+      ],
+      "mobile_number": "+254725364951",
+      "parents_in_laws": "None given ('No')",
+      "residential_address": "18254 Nakuru",
+      "alternative_contact": "+254716527027"
+    },
+    {
+      "membership_no": 40,
+      "actual_balance_kes": 1250,
+      "name_on_balances_list": "Geoffrey Buddu",
+      "form_no": 38,
+      "full_name": "Geoffrey Buddu",
+      "spouse": "Jacinta Katheke Tumbo",
+      "children": [
+        "Alice Waithera",
+        "Samuel Kinuthia"
+      ],
+      "mobile_number": "+254722310602",
+      "parents_in_laws": "Deceased",
+      "residential_address": "Lanet",
+      "alternative_contact": "+254722310602"
+    },
+    {
+      "membership_no": 41,
+      "actual_balance_kes": 2050,
+      "name_on_balances_list": "Elias maina",
+      "form_no": 18,
+      "full_name": "Elias Maina Kingori",
+      "spouse": "Lucy Kendi Mugambi",
+      "children": [
+        "Grace",
+        "Eden",
+        "Mellisa",
+        "Ellis"
+      ],
+      "mobile_number": "+254720577664",
+      "parents_in_laws": "Elias Maina; Lucy Kendi",
+      "residential_address": "Lanet, Muwa Estate",
+      "alternative_contact": "+254720061133"
+    },
+    {
+      "membership_no": 42,
+      "actual_balance_kes": 500,
+      "name_on_balances_list": "Anastaciah W. Ngari",
+      "form_no": 80,
+      "full_name": "Anastaciah W. Ngari",
+      "spouse": "Wilson Maina Wambugu",
+      "children": [
+        "Dickson Njuki",
+        "Vivian Nyambura",
+        "Steve Wambugu",
+        "Charity Nyambura",
+        "Ziporah Wambui"
+      ],
+      "mobile_number": "+254722162947",
+      "parents_in_laws": "Jane Nyambura Ngari; Mary Nyambura Wambugu; Stephen Wambugu",
+      "residential_address": "Kiamunyi",
+      "alternative_contact": "+254780162947"
+    },
+    {
+      "membership_no": 43,
+      "actual_balance_kes": 1200,
+      "name_on_balances_list": "Esther kariuki",
+      "form_no": 15,
+      "full_name": "Esther Kariuki",
+      "spouse": null,
+      "children": [
+        "Evelyn Muthoni",
+        "Lawrence Bahati"
+      ],
+      "mobile_number": "+254722869791",
+      "parents_in_laws": "Charity Njoki; Stephen Ng'ang'a",
+      "residential_address": "Pakawa / Pipeline",
+      "alternative_contact": "+254736334590"
+    },
+    {
+      "membership_no": 44,
+      "actual_balance_kes": 1350,
+      "name_on_balances_list": "Winnie Omwoyo",
+      "form_no": 13,
+      "full_name": "Winfridah Bonareri Omwoyo",
+      "spouse": null,
+      "children": [
+        "Jayson Nyamweya (son)"
+      ],
+      "mobile_number": "+254729219941",
+      "parents_in_laws": "Marcelina Omwoyo; Naftal Omwoyo",
+      "residential_address": "Lanet - Thigio",
+      "alternative_contact": "+254725787530"
+    },
+    {
+      "membership_no": 45,
+      "actual_balance_kes": -150,
+      "name_on_balances_list": "Jeremiah Mwangi",
+      "form_no": 109,
+      "full_name": "Jeremiah Maina Mwangi",
+      "spouse": "Elizabeth Wangui",
+      "children": [
+        "Lydiah Wanja",
+        "Harrison Mwangi",
+        "Nelius Mugure",
+        "Joy Nyambura",
+        "Abigael Wanjiru",
+        "Ryan Njuguna"
+      ],
+      "mobile_number": "+254722100511",
+      "parents_in_laws": "Harrison Mwangi; Gladys Mugure; Jane Wanja",
+      "residential_address": "Kiamunyeki",
+      "alternative_contact": "+254724882639"
+    },
+    {
+      "membership_no": 46,
+      "actual_balance_kes": -100,
+      "name_on_balances_list": "George githendu",
+      "form_no": 119,
+      "full_name": "George Mwangi Githendu",
+      "spouse": "Ann Wanjiku Mbuthia",
+      "children": [
+        "Paul Githendu Mwangi",
+        "Daisy Wambui Mwangi",
+        "Liam Mbuthia Mwangi"
+      ],
+      "mobile_number": "+254711813503",
+      "parents_in_laws": "Paul Githendu",
+      "residential_address": "Wamagana near Nairobi Area",
+      "alternative_contact": "+254737103734; +254718857273"
+    },
+    {
+      "membership_no": 48,
+      "actual_balance_kes": -900,
+      "name_on_balances_list": "Edward Mwangi",
+      "form_no": 111,
+      "full_name": "Edward Mwangi",
+      "spouse": "Flora Mwangi",
+      "children": [
+        "Richie Thiongo",
+        "Marykayla Thiongo",
+        "Chrizostom Thiongo",
+        "Ezekiel Thiongo",
+        "Alpha Thiongo",
+        "Andrew Thiongo"
+      ],
+      "mobile_number": "+254720859909",
+      "parents_in_laws": "Jadiel & Mary; Antony & Nyabosede",
+      "residential_address": "Tabuga, Ngombe Moja Road",
+      "alternative_contact": "+254743643488"
+    },
+    {
+      "membership_no": 49,
+      "actual_balance_kes": 650,
+      "name_on_balances_list": "Christopher Ndungu",
+      "form_no": 107,
+      "full_name": "Christopher Kamande Ndung'u",
+      "spouse": "Mary Mukuhi",
+      "children": [
+        "Tikasha Serah Wathuku",
+        "Lionel Kiondo Kamande",
+        "Jayden Musembi Kamande",
+        "Nevil Njoroge Kamande"
+      ],
+      "mobile_number": "+254724450431",
+      "parents_in_laws": "Serah Wathuku Ndung'u; Charles Ndung'u; Jane Wairimu Gachegua; Gachegua Mwaniki",
+      "residential_address": "Pipeline",
+      "alternative_contact": "+254713561020"
+    },
+    {
+      "membership_no": 50,
+      "actual_balance_kes": -100,
+      "name_on_balances_list": "Esther waweru",
+      "form_no": 35,
+      "full_name": "Esther Waweru",
+      "spouse": "John Mwangi (husband)",
+      "children": [
+        "Alex",
+        "Lucy"
+      ],
+      "mobile_number": "+254727047472",
+      "parents_in_laws": "Nelson Waweru; Lucy Mwihaki; Monica Wangechi; Mwangi",
+      "residential_address": "Kiratina Dafra",
+      "alternative_contact": "+254722157661"
+    },
+    {
+      "membership_no": 51,
+      "actual_balance_kes": 1650,
+      "name_on_balances_list": "Wilson gichura",
+      "form_no": 19,
+      "full_name": "Wilson Maina Gichura",
+      "spouse": "Mary Njoki Mbuthia",
+      "children": [
+        "Linus Gichura Maina",
+        "Blessing Njeri Maina",
+        "Eleanor Muthoni Maina"
+      ],
+      "mobile_number": "+254727309079",
+      "parents_in_laws": "Gibson Gichura; Catherine Njeri; Nelson Mbuthia; Grace Muthoni",
+      "residential_address": "Kiratina, Nakuru",
+      "alternative_contact": "+254758300261"
+    },
+    {
+      "membership_no": 52,
+      "actual_balance_kes": -300,
+      "name_on_balances_list": "Robert wainaina",
+      "form_no": 108,
+      "full_name": "Robert Wainaina Muiruri",
+      "spouse": "Ceciliah Wairimu Wambui",
+      "children": [
+        "Precious Wanjiru Wainaina",
+        "Dylan Muiruri Wainaina",
+        "Ritaliz Wambui Wainaina"
+      ],
+      "mobile_number": "+254725446954",
+      "parents_in_laws": "Hellen Wanjiru Muiruri; Charles Keigii; Elizabeth Wambui",
+      "residential_address": "Lanet (Shunem)",
+      "alternative_contact": "+254711511449 (Cecilia Wairimu); +254723568520 (Teresiah Muiruri)"
+    },
+    {
+      "membership_no": 53,
+      "actual_balance_kes": 2150,
+      "name_on_balances_list": "Joseph Ndegwa",
+      "form_no": 20,
+      "full_name": "Joseph Muiruri Ndegwa",
+      "spouse": "Jane Wacera Njuguna",
+      "children": [
+        "Cynthia Wangari",
+        "Grace Mugure",
+        "Victoria Wacera"
+      ],
+      "mobile_number": "+254720468281",
+      "parents_in_laws": "Grace Mugure & Ester Wangari",
+      "residential_address": "Pipeline",
+      "alternative_contact": "+254727052040"
+    },
+    {
+      "membership_no": 54,
+      "actual_balance_kes": 250,
+      "name_on_balances_list": "Alfred kimori",
+      "form_no": 71,
+      "full_name": "Alfred Nyaroo Kimori",
+      "spouse": "Jackline Kabura Mwangi",
+      "children": [
+        "Paulette Bosibori Nyaroo",
+        "Ryann Nyaroo Kimori"
+      ],
+      "mobile_number": "+254722314725",
+      "parents_in_laws": "Eunice Bosibori Kimori; Wilson Kuguru",
+      "residential_address": "Lanet, Muwa",
+      "alternative_contact": "+254721826023"
+    },
+    {
+      "membership_no": 55,
+      "actual_balance_kes": -800,
+      "name_on_balances_list": "Iveen Kariba",
+      "form_no": 40,
+      "full_name": "Iveen Kariba",
+      "spouse": "Richard Angaka",
+      "children": [
+        "Janet Ayumbi",
+        "Shakira Angaka",
+        "Stacy Angaka"
+      ],
+      "mobile_number": "+254725846291",
+      "parents_in_laws": "Salome Wangeci; Abnery",
+      "residential_address": "Lanet / Baraka",
+      "alternative_contact": "+254797397919"
+    },
+    {
+      "membership_no": 56,
+      "actual_balance_kes": 0,
+      "name_on_balances_list": "Bancy Ndirangu",
+      "form_no": 66,
+      "full_name": "Bancy Ndirangu",
+      "spouse": "John Njogu Ngugi",
+      "children": [
+        "Alex Ngugi",
+        "Mercy Wairimu",
+        "David Ndirangu",
+        "Loise Wanjiru",
+        "Clara Bancy"
+      ],
+      "mobile_number": "+254720773540",
+      "parents_in_laws": "David Ndirangu Ruita; Reginah Wanjiru Ndirangu; Parents-in-law: deceased",
+      "residential_address": "Nakuru Pipeline",
+      "alternative_contact": "+254114386999"
+    },
+    {
+      "membership_no": 57,
+      "actual_balance_kes": -1150,
+      "name_on_balances_list": "Samuel mwai",
+      "form_no": 73,
+      "full_name": "Samuel Mwai Mbugi",
+      "spouse": "Catherine Wangari Wambugu",
+      "children": [
+        "Uzel Mbugi Mwai",
+        "Precious Njambi Mwai",
+        "Kaith Wambugu Mwai"
+      ],
+      "mobile_number": "+254725312426",
+      "parents_in_laws": "Daniel Mbugi Muthui; Teresa Njambi Mbugi; Samuel Wambugu; Beatrice Njeri",
+      "residential_address": "Lanet Baraka",
+      "alternative_contact": "+254718404711"
+    },
+    {
+      "membership_no": 58,
+      "actual_balance_kes": -700,
+      "name_on_balances_list": "Valenciah  Muriithi",
+      "form_no": 94,
+      "full_name": "Valenciah Wanjiku Muriithi",
+      "spouse": null,
+      "children": [
+        "Mitchell Wanjiku Thuita",
+        "Felixstowe Gitau Thuita"
+      ],
+      "mobile_number": "+254796014618",
+      "parents_in_laws": "Esther Njoki; Joseph Muriithi",
+      "residential_address": "Lanet",
+      "alternative_contact": "+254719113924"
+    },
+    {
+      "membership_no": 64,
+      "actual_balance_kes": -150,
+      "name_on_balances_list": "Marata njambi",
+      "form_no": 4,
+      "full_name": "Marata Njambi",
+      "spouse": null,
+      "children": [
+        "Blessing Wanjiru"
+      ],
+      "mobile_number": "+254723096903",
+      "parents_in_laws": "Solomon Kihiu; Margaret Wanjiru",
+      "residential_address": "Barnabas",
+      "alternative_contact": "+254723096903"
+    },
+    {
+      "membership_no": 65,
+      "actual_balance_kes": 50,
+      "name_on_balances_list": "Caroline gichuru",
+      "form_no": 98,
+      "full_name": "Caroline Gichuru",
+      "spouse": null,
+      "children": [
+        "Nikisha Wanjiku",
+        "Jeremy Gichuru"
+      ],
+      "mobile_number": "+254725425677",
+      "parents_in_laws": "Alice Wanjiku Jeremiah",
+      "residential_address": "Umoja One",
+      "alternative_contact": "+254724376746; +254737000924"
+    },
+    {
+      "membership_no": 66,
+      "actual_balance_kes": 2300,
+      "name_on_balances_list": "Agnes Baru",
+      "form_no": 26,
+      "full_name": "Agnes Baru",
+      "spouse": "David Wanjohi",
+      "children": [
+        "Lewis Kori",
+        "Hopeann Njeri"
+      ],
+      "mobile_number": "+254728106429",
+      "parents_in_laws": "Ann Njeri",
+      "residential_address": "Lanet # 16314, Nakuru",
+      "alternative_contact": "+254722406567"
+    },
+    {
+      "membership_no": 68,
+      "actual_balance_kes": -650,
+      "name_on_balances_list": "Benson mwaniki",
+      "form_no": 112,
+      "full_name": "Benson Mwaniki",
+      "spouse": "Dorcas Wanja Kanyingi",
+      "children": [
+        "Shekinah Ann Wangui Mwaniki",
+        "Shenelle Wangari Mwaniki",
+        "Shantelle Wangari Mwaniki",
+        "Frank Wangenye Mwaniki"
+      ],
+      "mobile_number": "+254721746327",
+      "parents_in_laws": "Francis Wangenye Mwaniki; Hannah Wangui Wangenye; Samuel Kanyingi; Loise Wangari",
+      "residential_address": "Umoja 2",
+      "alternative_contact": "N/A"
+    },
+    {
+      "membership_no": 69,
+      "actual_balance_kes": 550,
+      "name_on_balances_list": "Morgan ngari",
+      "form_no": 85,
+      "full_name": "Morgan Ngari Thambiri",
+      "spouse": "Jane Wacuka Ngari",
+      "children": [
+        "John Thambiri Ngari",
+        "Jacob Njagi Ngari",
+        "Marion Wairimu Ngari"
+      ],
+      "mobile_number": "+254720341691",
+      "parents_in_laws": "Lilian Wairimu Thambiri; Josphine Njeri Njoroge",
+      "residential_address": "Lanet Tuinuane Estate",
+      "alternative_contact": "+254712001428"
+    },
+    {
+      "membership_no": 70,
+      "actual_balance_kes": -450,
+      "name_on_balances_list": "Peter gatheru",
+      "form_no": 62,
+      "full_name": "Peter Kinyanjui Gatheru",
+      "spouse": "Eunice Nyambura",
+      "children": [
+        "Wendy Wambui Kinyanjui",
+        "Wenzel Imani Kinyanjui"
+      ],
+      "mobile_number": "+254702700061",
+      "parents_in_laws": "Geoffrey Gatheru; Rahab Wambui",
+      "residential_address": "Oases",
+      "alternative_contact": "+254111904832; +254707462306"
+    },
+    {
+      "membership_no": 72,
+      "actual_balance_kes": 900,
+      "name_on_balances_list": "Paul Thuo",
+      "form_no": 29,
+      "full_name": "Paul Thuo Mwangi",
+      "spouse": "Agnes Wanjiru Thuo",
+      "children": [
+        "Gladys Mugure Thuo",
+        "Mercy Wambui Thuo",
+        "Harrison Mwangi Thuo",
+        "Esther Nyambura Thuo",
+        "Eric Githendo Thuo"
+      ],
+      "mobile_number": "+254722911096",
+      "parents_in_laws": "Harrison Mwangi Thuo; Gladys Mugure Mwangi; Paul Githendo Maina",
+      "residential_address": "Kabatini",
+      "alternative_contact": "+254725264019"
+    },
+    {
+      "membership_no": 73,
+      "actual_balance_kes": 1350,
+      "name_on_balances_list": "John gitau",
+      "form_no": 106,
+      "full_name": "John Nganga Gitau",
+      "spouse": "Grace Nduta",
+      "children": [
+        "Peter Mugo",
+        "Margaret Wanjiru",
+        "Margaret Wamolo",
+        "Miriam Wambui",
+        "Joyce Wanjiru"
+      ],
+      "mobile_number": "+254725981318",
+      "parents_in_laws": "Margaret Wanjiru",
+      "residential_address": "Githioro",
+      "alternative_contact": "+254782981318"
+    },
+    {
+      "membership_no": 74,
+      "actual_balance_kes": 450,
+      "name_on_balances_list": "Jackson muturi",
+      "form_no": 6,
+      "full_name": "Jackson Wangai Muturi",
+      "spouse": "Purity Kanyua Kibaara",
+      "children": [
+        "Olimpia Wambui Wangai (daughter)",
+        "Tansy Kinya Wangai (daughter)",
+        "David Muturi (son)"
+      ],
+      "mobile_number": "+254722760648",
+      "parents_in_laws": "Jane Wambui Muturi (mother); Tabitha Ciamukanya Kibaara (mother-in-law)",
+      "residential_address": "Nakuru Barnabas",
+      "alternative_contact": "+254723108992"
+    },
+    {
+      "membership_no": 75,
+      "actual_balance_kes": -100,
+      "name_on_balances_list": "Lucy githinji",
+      "form_no": 5,
+      "full_name": "Lucy Githinji",
+      "spouse": "Moses Githua Njoroge",
+      "children": [
+        "Joel Njoroge (son)",
+        "Chris Githinji Githua (son)"
+      ],
+      "mobile_number": "+254707214184",
+      "parents_in_laws": "Joel Njoroge (father-in-law); Grace Wanjuhi (mother-in-law)",
+      "residential_address": "Nakuru Kyondo",
+      "alternative_contact": "+254748637173 (Chris Githinji)"
+    },
+    {
+      "membership_no": 77,
+      "actual_balance_kes": 50,
+      "name_on_balances_list": "Joseph kuria",
+      "form_no": 105,
+      "full_name": "Joseph Kamande Kuria",
+      "spouse": "Regina Wanjiru Rutinu",
+      "children": [
+        "Monicah Wairimu",
+        "Patrick Kuria",
+        "Adonijah Waweru",
+        "Salome Nyakio"
+      ],
+      "mobile_number": "+254720897482",
+      "parents_in_laws": "Monicah Wairimu Kuria",
+      "residential_address": "17254 Nakuru",
+      "alternative_contact": "+254733750394"
+    },
+    {
+      "membership_no": 78,
+      "actual_balance_kes": 1150,
+      "name_on_balances_list": "Claire Wanjiru",
+      "form_no": 100,
+      "full_name": "Claire Wanjiru",
+      "spouse": null,
+      "children": [
+        "Ann Mukulu",
+        "Simon Muindi",
+        "Princess Kanini",
+        "Travis Musyoki"
+      ],
+      "mobile_number": "+254718357062",
+      "parents_in_laws": "Damaris Wanjiru; John Kariuki",
+      "residential_address": "Lanet",
+      "alternative_contact": "+254716922771"
+    },
+    {
+      "membership_no": 79,
+      "actual_balance_kes": 650,
+      "name_on_balances_list": "Daniel wanyoike",
+      "form_no": 28,
+      "full_name": "Daniel Kariuki Wanyoike",
+      "spouse": "Teresia Wanja",
+      "children": [
+        "Florence Mukami",
+        "Claris Ngina"
+      ],
+      "mobile_number": "+254723650166",
+      "parents_in_laws": "Joseph Wanyoike; Florence Mukami",
+      "residential_address": "Lanet, Nakuru",
+      "alternative_contact": "+254716854580"
+    },
+    {
+      "membership_no": 80,
+      "actual_balance_kes": 1150,
+      "name_on_balances_list": "Edward Thuo",
+      "form_no": 12,
+      "full_name": "Edward Ng'ang'a Thuo",
+      "spouse": "Mary Mwambire",
+      "children": [
+        "Ethan Ng'ang'a",
+        "Nadia Ng'ang'a",
+        "Adira Ng'ang'a"
+      ],
+      "mobile_number": "+254728588516",
+      "parents_in_laws": "Hana Thuo; Penina Mwambire; Alex Mwambire",
+      "residential_address": "Lanet Jericho",
+      "alternative_contact": "+254733988829"
+    },
+    {
+      "membership_no": 81,
+      "actual_balance_kes": -100,
+      "name_on_balances_list": "Peter njogu",
+      "form_no": 113,
+      "full_name": "Peter Kariuki Njogu",
+      "spouse": "Tabitha Wangui Kariuki",
+      "children": [
+        "Denis Kariuki Kariuki",
+        "Weylin Njogu Kariuki",
+        "Arianna Wangui Kariuki"
+      ],
+      "mobile_number": "+254720774516",
+      "parents_in_laws": "Misheck Njogu; Agnes Wangui; Juliana Wambui",
+      "residential_address": "Ndege, Lanet",
+      "alternative_contact": "+254727660390"
+    },
+    {
+      "membership_no": 82,
+      "actual_balance_kes": 250,
+      "name_on_balances_list": "Erastus wanjeru",
+      "form_no": 54,
+      "full_name": "Erastus Njoroge Wanjeru",
+      "spouse": "Rose Wanjiku Njoroge",
+      "children": [
+        "Faith Waithera",
+        "Peter Wanjeru",
+        "Ayu Mwangi",
+        "Dalius Thuu",
+        "Nathan Njoroge"
+      ],
+      "mobile_number": "+254722668202",
+      "parents_in_laws": "Damarays Nduta Kamau",
+      "residential_address": "14793 Nakuru",
+      "alternative_contact": "+254726432264"
+    },
+    {
+      "membership_no": 83,
+      "actual_balance_kes": -50,
+      "name_on_balances_list": "Simon muchemi",
+      "form_no": 84,
+      "full_name": "Simon Muchemi Gachiri",
+      "spouse": "Margaret Njeri",
+      "children": [
+        "James Kamau",
+        "Beatrice Wangui",
+        "Samuel Mungai"
+      ],
+      "mobile_number": "+254725297973",
+      "parents_in_laws": "Loise Wangari Mungai",
+      "residential_address": "Nakuru Kiratina",
+      "alternative_contact": "+254105877617"
+    },
+    {
+      "membership_no": 84,
+      "actual_balance_kes": 1750,
+      "name_on_balances_list": "Peter Kamau",
+      "form_no": 42,
+      "full_name": "Peter Kamau",
+      "spouse": "Valentine Nyawira",
+      "children": [
+        "Ryan Ndung'u",
+        "John Ndung'u",
+        "Liam Ndung'u"
+      ],
+      "mobile_number": "+254723142584",
+      "parents_in_laws": "John Kamau; Teresia Njoki; Margaret Wambui; Simion Hunyo",
+      "residential_address": "Jambo",
+      "alternative_contact": "+254738077380"
+    },
+    {
+      "membership_no": 85,
+      "actual_balance_kes": 50,
+      "name_on_balances_list": "Samuel Ndungu",
+      "form_no": 58,
+      "full_name": "Samuel Macharia Ndung'u",
+      "spouse": "Beth Wanjiru",
+      "children": [
+        "Millicent Wambui",
+        "Joseph Ndung'u",
+        "Jeremy Nganga"
+      ],
+      "mobile_number": "+254729267567",
+      "parents_in_laws": "Joseph Ndung'u & Mary Wambui; Jeremiah Nganga & Martha Wanjiru",
+      "residential_address": "1241 Nakuru",
+      "alternative_contact": "+254706721152 (wife)"
+    },
+    {
+      "membership_no": 86,
+      "actual_balance_kes": 1150,
+      "name_on_balances_list": "James Karani",
+      "form_no": 99,
+      "full_name": "Jimmy Karani",
+      "spouse": "Salome Wambui Maina",
+      "children": [
+        "Claris Wanjiku Wangombe",
+        "Caleb Karani Wangombe",
+        "Christian Maina Wangombe"
+      ],
+      "mobile_number": "+254723245332",
+      "parents_in_laws": "Grace Wanjiku Karani; Danson Maina Ndirangu; Josephine Waitherero Maina",
+      "residential_address": "Nakuru Lanet, Karai Golden Estate",
+      "alternative_contact": "+254783491569"
+    },
+    {
+      "membership_no": 87,
+      "actual_balance_kes": 1350,
+      "name_on_balances_list": "Jeniffer Wanjeri",
+      "form_no": 92,
+      "full_name": "Janet Jeniffer Wanjeri",
+      "spouse": null,
+      "children": [
+        "Samuel K. Waithaka"
+      ],
+      "mobile_number": "+254792402311",
+      "parents_in_laws": "Naomi Wakonyo / Cosmas Waithaka",
+      "residential_address": "Lanet Umoja 2",
+      "alternative_contact": "+254725018829"
+    },
+    {
+      "membership_no": 88,
+      "actual_balance_kes": -800,
+      "name_on_balances_list": "Samuel ngogoyo",
+      "form_no": 60,
+      "full_name": "Samuel Mwaura Ngogoyo",
+      "spouse": "Ruth Njeri",
+      "children": [
+        "Kevin Mwangi",
+        "Natasha Njeri",
+        "Collins Thuo"
+      ],
+      "mobile_number": "+254723105260",
+      "parents_in_laws": "James Mwangi; Lucy Njeri; Agnes Wanjiku",
+      "residential_address": "Lanet - Kamfam",
+      "alternative_contact": "+254721428351"
+    },
+    {
+      "membership_no": 89,
+      "actual_balance_kes": -1400,
+      "name_on_balances_list": "Charles' Gitonga",
+      "form_no": 76,
+      "full_name": "Charles Muraya Gitonga",
+      "spouse": "Jane Muthoni Muraya",
+      "children": [
+        "Beatrice Wangui Muraya",
+        "Maureen Wanjiku Muraya",
+        "Martin Gitonga Muraya"
+      ],
+      "mobile_number": "+254722873602",
+      "parents_in_laws": "Teresa Nyamachohi",
+      "residential_address": "Lanet Riruta",
+      "alternative_contact": "+254725108754 (Jane); +254719845703 (Maureen)"
+    },
+    {
+      "membership_no": 90,
+      "actual_balance_kes": -1100,
+      "name_on_balances_list": "Tabitha kariuki",
+      "form_no": 16,
+      "full_name": "Tabitha Njoki Kariuki",
+      "spouse": null,
+      "children": [
+        "Purity Wanjiru Njoki (daughter)"
+      ],
+      "mobile_number": "+254728075661",
+      "parents_in_laws": "Mary Wanjiru Kariuki",
+      "residential_address": "Lanet",
+      "alternative_contact": "+254734655642"
+    },
+    {
+      "membership_no": 91,
+      "actual_balance_kes": 350,
+      "name_on_balances_list": null,
+      "form_no": 75,
+      "full_name": "Stephen Ndegwa Musao",
+      "spouse": "Grace Wanjiru",
+      "children": [
+        "Issabela Wanjiru",
+        "Lowen Musao",
+        "Joyleen Nduta"
+      ],
+      "mobile_number": "+254717674342",
+      "parents_in_laws": "John Musao; Paul Mutura; Elizabeth Njeri",
+      "residential_address": "White House",
+      "alternative_contact": "+254706637652"
+    },
+    {
+      "membership_no": 92,
+      "actual_balance_kes": -1300,
+      "name_on_balances_list": "Faith nyokabi",
+      "form_no": 2,
+      "full_name": "Faith Beatrice Nyokabi",
+      "spouse": null,
+      "children": [
+        "Bruno Wachira"
+      ],
+      "mobile_number": "+254796199018",
+      "parents_in_laws": "Mum: Jane Wanjiru; Dad: Geoffrey Wachira",
+      "residential_address": "1172 Lanet",
+      "alternative_contact": "+254725880320"
+    },
+    {
+      "membership_no": 93,
+      "actual_balance_kes": -250,
+      "name_on_balances_list": "Karen mwatha",
+      "form_no": 69,
+      "full_name": "Karen Gathoni Mwatha",
+      "spouse": "Fred Andati",
+      "children": [
+        "Oscar Ngugi",
+        "Ronnie Ohawa",
+        "Bearita Namikoe",
+        "Crystal Wanjiru"
+      ],
+      "mobile_number": "+254701372837",
+      "parents_in_laws": "Father-in-law: Mungonyi Senior",
+      "residential_address": "Umoja 1",
+      "alternative_contact": "+254731354110"
+    },
+    {
+      "membership_no": 94,
+      "actual_balance_kes": 1300,
+      "name_on_balances_list": "Robinson kuria",
+      "form_no": 50,
+      "full_name": "Robinson Kabui Kuria",
+      "spouse": "Margaret Nyanjugu Kamau",
+      "children": [
+        "David Kuria",
+        "George Kamau",
+        "Damaris Wanjiku"
+      ],
+      "mobile_number": "+254722440526",
+      "parents_in_laws": "David Kuria Ganda",
+      "residential_address": "Umoja 1",
+      "alternative_contact": "+254711657913"
+    },
+    {
+      "membership_no": 95,
+      "actual_balance_kes": 250,
+      "name_on_balances_list": "Wycliffe omari",
+      "form_no": 64,
+      "full_name": "Wycliffe Omari",
+      "spouse": "Mercy Wangui",
+      "children": [
+        "Anastasia Wambui",
+        "Ryan Omari"
+      ],
+      "mobile_number": "+254726471226",
+      "parents_in_laws": "Samwel Omari (deceased); Stella Samwel (mum); Mercy Wangui; Francis Kimaru",
+      "residential_address": "Lanet",
+      "alternative_contact": "+254718237665"
+    },
+    {
+      "membership_no": 96,
+      "actual_balance_kes": 1150,
+      "name_on_balances_list": "Miriam njane",
+      "form_no": 91,
+      "full_name": "Njane Miriam",
+      "spouse": "Titus Wokabi",
+      "children": [],
+      "mobile_number": "+254725018829",
+      "parents_in_laws": "Peter Njane; Mary Kamwende Njane",
+      "residential_address": "Lanet Umoja Two",
+      "alternative_contact": "+254792402311"
+    },
+    {
+      "membership_no": 97,
+      "actual_balance_kes": -1300,
+      "name_on_balances_list": "Michael mutiga",
+      "form_no": 27,
+      "full_name": "Michael Mutiga",
+      "spouse": "Eunice Wanjiku Mutiga",
+      "children": [
+        "Jacinta Wangui",
+        "Samson Mutiga",
+        "Liz Wairimu"
+      ],
+      "mobile_number": "+254728361111",
+      "parents_in_laws": "Samson Mutiga Kamau; Jacinta Wangui; John Macharia; Leah Wairimu",
+      "residential_address": "Lanet",
+      "alternative_contact": "+254716609188"
+    },
+    {
+      "membership_no": 98,
+      "actual_balance_kes": -100,
+      "name_on_balances_list": "Monica Mwaura",
+      "form_no": 23,
+      "full_name": "Monica Mwaura",
+      "spouse": null,
+      "children": [
+        "Jayden Mungai"
+      ],
+      "mobile_number": "+254727631667",
+      "parents_in_laws": "Evalyne Wanjiru",
+      "residential_address": "Pipeline",
+      "alternative_contact": "+254103113448"
+    },
+    {
+      "membership_no": 99,
+      "actual_balance_kes": -200,
+      "name_on_balances_list": "Joyce Njaramba",
+      "form_no": 81,
+      "full_name": "Joyce Njaramba",
+      "spouse": null,
+      "children": [
+        "Romans Reigns",
+        "Spencer Ryne"
+      ],
+      "mobile_number": "+254745466419",
+      "parents_in_laws": "Samuel Njaramba Kimotho; Purity Wangari Mbogo",
+      "residential_address": "Lanet",
+      "alternative_contact": "+254104676429"
+    },
+    {
+      "membership_no": 100,
+      "actual_balance_kes": 1600,
+      "name_on_balances_list": "Johnson cheruiyot",
+      "form_no": 65,
+      "full_name": "Johnson Cheruiyot",
+      "spouse": "Miriam Wambui Njoroge",
+      "children": [
+        "Elizabeth Chepkurui Cheruiyot",
+        "Eliza Stephanie Cheruiyot",
+        "Isaac Newton Matheri Cheruiyot",
+        "Mercy Wanjiru Cheruiyot",
+        "Joy Nyambura Cheruiyot"
+      ],
+      "mobile_number": "+254724379960",
+      "parents_in_laws": "Elizabeth Chepkurui Mibei; Lincon Njoroge Wanjohi",
+      "residential_address": "Baraka Estate, Sudanese",
+      "alternative_contact": "+254720843222"
+    },
+    {
+      "membership_no": 102,
+      "actual_balance_kes": 350,
+      "name_on_balances_list": "Zachary Kimani",
+      "form_no": 43,
+      "full_name": "Zacharia Kamundia Kimani",
+      "spouse": "Gladys Kanyiva Kamundia",
+      "children": [
+        "Margret Wambui Kamundia",
+        "Marlyne Wanjiku Kamundia",
+        "Kimberly Njeri Kamundia"
+      ],
+      "mobile_number": "+254725405603",
+      "parents_in_laws": "Tabitha Wanjiku Nyaga",
+      "residential_address": "Lanet Umoja",
+      "alternative_contact": "+254780305603"
+    },
+    {
+      "membership_no": 103,
+      "actual_balance_kes": -650,
+      "name_on_balances_list": "Peris Kuria",
+      "form_no": 78,
+      "full_name": "Peris Wairimu Kuria",
+      "spouse": null,
+      "children": [
+        "Veronicah Watetu",
+        "Mercy Wangithi",
+        "Liana Kabura"
+      ],
+      "mobile_number": "+254704542056",
+      "parents_in_laws": "Eunice Watetu",
+      "residential_address": "Lanet Teacher's",
+      "alternative_contact": "+254794531881"
+    },
+    {
+      "membership_no": 104,
+      "actual_balance_kes": 850,
+      "name_on_balances_list": "Faith kyalo",
+      "form_no": 90,
+      "full_name": "Faith Kyalo",
+      "spouse": null,
+      "children": [
+        "Tony",
+        "Kioko",
+        "Blessings",
+        "Nzilani"
+      ],
+      "mobile_number": "+254706769080",
+      "parents_in_laws": "Faith Kyalo; Collins Kioko",
+      "residential_address": null,
+      "alternative_contact": "+254784788411"
+    },
+    {
+      "membership_no": 106,
+      "actual_balance_kes": 1150,
+      "name_on_balances_list": "David Munyoroku Kinyanjui",
+      "form_no": 61,
+      "full_name": "David Munyoroku Kinyanjui",
+      "spouse": "Anne Wairimu",
+      "children": [
+        "Margret Munyotoku",
+        "Lucy Munyotoku",
+        "Lunch Wanjiru",
+        "Grace",
+        "Isaac Kinyanjui"
+      ],
+      "mobile_number": "+254721691645",
+      "parents_in_laws": "John Kinyanjui; Margret Wanjiku; Lucy Wangare Macharia",
+      "residential_address": "Free Area",
+      "alternative_contact": "+254721477151 (Anne Wairimu)"
+    },
+    {
+      "membership_no": 107,
+      "actual_balance_kes": 550,
+      "name_on_balances_list": "Alice wairimu Macharia",
+      "form_no": 74,
+      "full_name": "Alice Wairimu",
+      "spouse": "David Macharia (deceased)",
+      "children": [
+        "Davis Muya Macharia",
+        "Levis Muya Macharia"
+      ],
+      "mobile_number": "+254723782353",
+      "parents_in_laws": "Eunice Wambui Muthaitia; Josiah Mwangi Muhari; Damina Muthoni Mwangi",
+      "residential_address": "Lanet Nyonjoro",
+      "alternative_contact": "+254723925187"
+    },
+    {
+      "membership_no": 109,
+      "actual_balance_kes": -950,
+      "name_on_balances_list": "Elijah Thuo",
+      "form_no": 70,
+      "full_name": "Elijah Thuo Meru",
+      "spouse": "Maureen Gathoni",
+      "children": [
+        "Shem Thuo"
+      ],
+      "mobile_number": "+254724738688",
+      "parents_in_laws": "Agnes Wanjiku; Joseph Munene; Eunice Muthoni",
+      "residential_address": "Nakuru",
+      "alternative_contact": "+254754704831"
+    },
+    {
+      "membership_no": 111,
+      "actual_balance_kes": -150,
+      "name_on_balances_list": "Kimathi Kamau",
+      "form_no": 77,
+      "full_name": "Kimathi Kamau Kinyua",
+      "spouse": "Alice Nyambura",
+      "children": [],
+      "mobile_number": "+254700840520",
+      "parents_in_laws": "Stephen Kinyua; Lucy Wanjiku Njagi (deceased)",
+      "residential_address": "Lanet Umoja",
+      "alternative_contact": "+254707491323"
+    },
+    {
+      "membership_no": 112,
+      "actual_balance_kes": -1350,
+      "name_on_balances_list": "Mama County",
+      "form_no": 115,
+      "full_name": "Juliatah Waitherah Wacheke",
+      "spouse": null,
+      "children": [
+        "Pauline Njeri"
+      ],
+      "mobile_number": "+254721303430",
+      "parents_in_laws": "Luciah Wangari; Joseph Githuku",
+      "residential_address": "Mwariki",
+      "alternative_contact": "+254721282092"
+    },
+    {
+      "membership_no": 113,
+      "actual_balance_kes": 0,
+      "name_on_balances_list": "Patrick Macharia",
+      "form_no": 30,
+      "full_name": "Patrick Chege Macharia",
+      "spouse": "Mary Wambui",
+      "children": [
+        "Blessing Macharia"
+      ],
+      "mobile_number": "+254708437780",
+      "parents_in_laws": "Halun Macharia; Joyce Wairimu",
+      "residential_address": "Nakuru, Lanet",
+      "alternative_contact": "+254789059147"
+    },
+    {
+      "membership_no": 114,
+      "actual_balance_kes": 950,
+      "name_on_balances_list": "Abby Blessed",
+      "form_no": 56,
+      "full_name": "Gladys Wambui Ndirangu",
+      "spouse": "Weston Mbugi",
+      "children": [
+        "Samantha Nyambura",
+        "Grace Wanjiru",
+        "David Luiz Ndirangu",
+        "Willian Caleb",
+        "Raymond Kibet"
+      ],
+      "mobile_number": "+254703530734",
+      "parents_in_laws": "David Ndirangu; Reginah Wanjiru; Joseph Mbugi; Mary Nyambura",
+      "residential_address": "Pipeline, Nakuru",
+      "alternative_contact": "+254715958524"
+    },
+    {
+      "membership_no": 115,
+      "actual_balance_kes": -100,
+      "name_on_balances_list": "Samuel kimondo",
+      "form_no": 72,
+      "full_name": "Samuel Ngatia Kimondo",
+      "spouse": "Lydia Nyambura; Teresia Wangui",
+      "children": [
+        "Anastacia Wangari",
+        "Raphael Kimondo",
+        "Joseph Maina",
+        "Catherine Wangu",
+        "Norman Ngure",
+        "Stephen Njuguna",
+        "Alex Nderitu"
+      ],
+      "mobile_number": "+254722831187",
+      "parents_in_laws": "Mary Wangui; Hannah Njoki",
+      "residential_address": "Lanet Jambo",
+      "alternative_contact": "+254700387119; +254726773418"
+    },
+    {
+      "membership_no": 116,
+      "actual_balance_kes": 650,
+      "name_on_balances_list": "Tony kanani",
+      "form_no": 24,
+      "full_name": "Tony Habel Kanani",
+      "spouse": "N/A",
+      "children": [
+        "Alfa Kanani (son)"
+      ],
+      "mobile_number": "+254111665205",
+      "parents_in_laws": "Mum: Maximilah Nasimiyu Tabunda; Dad: Austin Kanani Nyamori",
+      "residential_address": "Nakuru, Lanet",
+      "alternative_contact": "+254102828456"
+    },
+    {
+      "membership_no": 118,
+      "actual_balance_kes": -650,
+      "name_on_balances_list": "Samson chege",
+      "form_no": 31,
+      "full_name": "Samson Kamau Chege",
+      "spouse": "Jane Wairimu Kamau",
+      "children": [
+        "Bilhah Nyambura Kamau",
+        "Ryan Gatuguta Kamau",
+        "Joy Wangui Kamau",
+        "Noel Chege Kamau"
+      ],
+      "mobile_number": "+254721395037",
+      "parents_in_laws": "Bilhah Nyambura Chege; Jeremiah Gatuguta; Margaret Wangui",
+      "residential_address": "Maili Sita",
+      "alternative_contact": "+254726366883"
+    },
+    {
+      "membership_no": 120,
+      "actual_balance_kes": 0,
+      "name_on_balances_list": "Richard Kamau",
+      "form_no": 117,
+      "full_name": "Richard Kamau",
+      "spouse": "Rahab Kamau",
+      "children": [
+        "Suzzie Kamau"
+      ],
+      "mobile_number": "+254798186911",
+      "parents_in_laws": "Susan Muthoni; Grace Nyambura; Ng'ang'a",
+      "residential_address": "Lanet",
+      "alternative_contact": "+254755998404"
+    },
+    {
+      "membership_no": 121,
+      "actual_balance_kes": 550,
+      "name_on_balances_list": "Samuel kihu",
+      "form_no": 88,
+      "full_name": "Samuel Kihu",
+      "spouse": "Grace Wanjiku",
+      "children": [
+        "Magdalene Njeri",
+        "Brian Kihu",
+        "Stanley Kinyanjui",
+        "Meavry Grace"
+      ],
+      "mobile_number": "+254721641182",
+      "parents_in_laws": "Samuel Kinyanjui & Peninah Wambui",
+      "residential_address": "Tabuga",
+      "alternative_contact": "+254743671795"
+    },
+    {
+      "membership_no": 122,
+      "actual_balance_kes": -2100,
+      "name_on_balances_list": "Samantha kallah",
+      "form_no": 114,
+      "full_name": "Samantha Kallah",
+      "spouse": "Daniel Njoroge",
+      "children": [],
+      "mobile_number": "+254791294678",
+      "parents_in_laws": "Maureen Wangui",
+      "residential_address": "Pipeline, Nakuru",
+      "alternative_contact": "+254715433160"
+    },
+    {
+      "membership_no": 123,
+      "actual_balance_kes": -50,
+      "name_on_balances_list": "john nguru",
+      "form_no": 86,
+      "full_name": "John Nganga Nguru",
+      "spouse": "Jane Wanjiru Kamugi",
+      "children": [
+        "Stephen Mwangi",
+        "Dorcus Wanjiru",
+        "Eunice Nyambura",
+        "Samuel Kamugi",
+        "Benson Kamau",
+        "Gladys Njoki"
+      ],
+      "mobile_number": "+254715886578",
+      "parents_in_laws": "Dorcus Wanjiru; Eunice Nyambura; Samuel Kamugi",
+      "residential_address": "Engashura - Near Heroes High School",
+      "alternative_contact": "+254742864677"
+    },
+    {
+      "membership_no": 124,
+      "actual_balance_kes": -2600,
+      "name_on_balances_list": "John warui",
+      "form_no": 25,
+      "full_name": "John Maingi Warui",
+      "spouse": "Dorcus Muthoni Maingi",
+      "children": [
+        "Ryan Warui Maingi",
+        "Angel Wanjiku Maingi"
+      ],
+      "mobile_number": "+254706982329",
+      "parents_in_laws": "Cecilia Wanjiku Warui; In-laws: Milka Wangui Gathele, Gideon Gathele Mutua",
+      "residential_address": "Lanet",
+      "alternative_contact": "+254787782080"
+    },
+    {
+      "membership_no": 125,
+      "actual_balance_kes": 650,
+      "name_on_balances_list": "Julius Mwangi",
+      "form_no": 34,
+      "full_name": "Julius Mwangi",
+      "spouse": "Jane Wangari",
+      "children": [
+        "Praise Wanjiku",
+        "Mary Wangari",
+        "Caleb Kagigite"
+      ],
+      "mobile_number": "+254759731333",
+      "parents_in_laws": "Mum: Magdalene Wangari; Mary Mueni; David Mwangi",
+      "residential_address": "577-20100 Nakuru",
+      "alternative_contact": "+254710628087"
+    },
+    {
+      "membership_no": 126,
+      "actual_balance_kes": 0,
+      "name_on_balances_list": "Anthony Gathiaka",
+      "form_no": 104,
+      "full_name": "Anthony Gathiaka Kariuki",
+      "spouse": "Christine Karimi Gathiaka",
+      "children": [
+        "Junior Gathiaka",
+        "Alex Gathiaka",
+        "Maxwell Gathiaka"
+      ],
+      "mobile_number": "+254720562122",
+      "parents_in_laws": "Alice Wambui; Judy Kaari; Nemescious Nthiga",
+      "residential_address": "Lanet",
+      "alternative_contact": "+254738262924"
+    },
+    {
+      "membership_no": 127,
+      "actual_balance_kes": -900,
+      "name_on_balances_list": null,
+      "form_no": 96,
+      "full_name": "Raphael Gichiriri",
+      "spouse": "Lucy Wambeti",
+      "children": [
+        "Melanie Wambui",
+        "Valarie Nyakio",
+        "Raquel Wangui"
+      ],
+      "mobile_number": "+254724528642",
+      "parents_in_laws": "Samuel Muriama",
+      "residential_address": "Lanet",
+      "alternative_contact": "+254113253189"
+    },
+    {
+      "membership_no": 128,
+      "actual_balance_kes": -1000,
+      "name_on_balances_list": "Arch Joe ndiritu",
+      "form_no": 10,
+      "full_name": "Joseph Ndiritu Mwangi",
+      "spouse": "Ann Njoki",
+      "children": [
+        "Adrian Mwangi",
+        "Lucious Mwangi",
+        "Leon Wambugu",
+        "Trisha Muthoni",
+        "Leyton Muthoga",
+        "Prince Kirombe"
+      ],
+      "mobile_number": "+254725116860",
+      "parents_in_laws": "Daniel Mwangi & Beatrice Muthoni; Benjamin Kirombe & Elizabeth Kirombe",
+      "residential_address": "Lanet St. Claire",
+      "alternative_contact": "+254716537720"
+    },
+    {
+      "membership_no": 129,
+      "actual_balance_kes": -1300,
+      "name_on_balances_list": "Thomas kamande",
+      "form_no": 39,
+      "full_name": "Thomas Kinyua Kamande",
+      "spouse": "Esther Wangui",
+      "children": [
+        "Kimberly Wanjiku"
+      ],
+      "mobile_number": "+46706512449",
+      "parents_in_laws": "Samuel Kamande & Elizabeth Wambui",
+      "residential_address": "Umoja 1",
+      "alternative_contact": "thomaskamande@live.com"
+    },
+    {
+      "membership_no": 131,
+      "actual_balance_kes": 550,
+      "name_on_balances_list": "Erastus nganga",
+      "form_no": 33,
+      "full_name": "Erastus Ng'ang'a Masai",
+      "spouse": "Joyce Njeri",
+      "children": [
+        "Grace Ruiru",
+        "Brian Ng'ang'a",
+        "Victonel Njambi"
+      ],
+      "mobile_number": "254722270568",
+      "parents_in_laws": "Grace Nyokabi; Mama Njeri",
+      "residential_address": "Lanet Runda",
+      "alternative_contact": "+254720673473"
+    },
+    {
+      "membership_no": 132,
+      "actual_balance_kes": -350,
+      "name_on_balances_list": "Paul Kizidio",
+      "form_no": 3,
+      "full_name": "Paul Kizidio",
+      "spouse": "Mwanamkasi Saha Kizidio",
+      "children": [
+        "Abdul Jabar Bilal Kizidio",
+        "Nasra Sau Kizidio",
+        "Nabil Saha Kizidio",
+        "Zenna Wakesho Kizidio"
+      ],
+      "mobile_number": "+254724781895",
+      "parents_in_laws": "Edward Chisaga Saha; Egline Wakesho Kizidio; Zenna Mkanina Saha",
+      "residential_address": "Nakuru, Lanet, Bridge Estate - Oasis",
+      "alternative_contact": "+254733849617"
+    },
+    {
+      "membership_no": 134,
+      "actual_balance_kes": -150,
+      "name_on_balances_list": "Marcus muhia",
+      "form_no": 53,
+      "full_name": "Marcus Wainaina Muhia",
+      "spouse": "Salome Wambui",
+      "children": [
+        "Maxwell Muhia",
+        "Brigid Mukuhi",
+        "Shelmith Waihiga",
+        "Elvis Waithaka"
+      ],
+      "mobile_number": "+254721753652",
+      "parents_in_laws": "Francis Muhia; Elizabeth Mukuhi; Julius Waithaka; Phyllis Waihiga (deceased)",
+      "residential_address": "Nakuru Lanet, Mukuru Estate",
+      "alternative_contact": "+254780012813"
+    },
+    {
+      "membership_no": 71,
+      "actual_balance_kes": null,
+      "name_on_balances_list": "John mariga kariuki",
+      "form_no": null,
+      "full_name": "John mariga kariuki",
+      "spouse": "Teresia wanjiru",
+      "children": [
+        "Mark Kariuki",
+        "Stephen chege",
+        "Zelene njoki"
+      ],
+      "mobile_number": null,
+      "parents_in_laws": null,
+      "residential_address": null,
+      "alternative_contact": null
+    },
+    {
+      "membership_no": 47,
+      "actual_balance_kes": null,
+      "name_on_balances_list": "Paul Waweru Ndungu",
+      "form_no": null,
+      "full_name": "Paul Waweru Ndungu",
+      "spouse": "Jane Wanjiku Warima",
+      "children": [
+        "Tiana Lucy Warima",
+        "Talia Ann Wanjiru",
+        "Javis Patrick Ndungu"
+      ],
+      "mobile_number": "725325094",
+      "parents_in_laws": null,
+      "residential_address": "Patrick Ndungu; Lucy Warima",
+      "alternative_contact": "826273151"
+    },
+    {
+      "membership_no": 4,
+      "actual_balance_kes": null,
+      "name_on_balances_list": "John Githu",
+      "form_no": null,
+      "full_name": "John Githu",
+      "spouse": null,
+      "children": [],
+      "mobile_number": null,
+      "parents_in_laws": null,
+      "residential_address": null,
+      "alternative_contact": null
+    },
+    {
+      "membership_no": 17,
+      "actual_balance_kes": null,
+      "name_on_balances_list": "Charles Thiongo",
+      "form_no": null,
+      "full_name": "Charles Thiongo",
+      "spouse": null,
+      "children": [],
+      "mobile_number": null,
+      "parents_in_laws": null,
+      "residential_address": null,
+      "alternative_contact": null
+    },
+    {
+      "membership_no": 22,
+      "actual_balance_kes": null,
+      "name_on_balances_list": "Philip Maina Kariuki",
+      "form_no": null,
+      "full_name": "Philip Maina Kariuki",
+      "spouse": "Ann Wangui Maina",
+      "children": [
+        "margaret Wambui Maina",
+        "Monicah Njoki Maina",
+        "Joseph Kariuki Maina",
+        "Kylian Mwangi"
+      ],
+      "mobile_number": "720684445",
+      "parents_in_laws": "Jodeph Kariuki; Monicah Njoki",
+      "residential_address": "Githioro",
+      "alternative_contact": null
+    },
+    {
+      "membership_no": 25,
+      "actual_balance_kes": null,
+      "name_on_balances_list": "Daniel Njau Makumi",
+      "form_no": null,
+      "full_name": "Daniel Njau Makumi",
+      "spouse": "Beth Muthoni Chege",
+      "children": [
+        "Elizabeth Njeri Njau",
+        "Walter Makumi Njau",
+        "Weston Chege Njau"
+      ],
+      "mobile_number": "707244252",
+      "parents_in_laws": "Fredrick Njiiri Makumi; Regina Wanjiru Makumi; Serah Waithera Kamau",
+      "residential_address": "Tabuga Lanet",
+      "alternative_contact": "735273633"
+    },
+    {
+      "membership_no": 36,
+      "actual_balance_kes": null,
+      "name_on_balances_list": "Daniel Muturi  Gachonja",
+      "form_no": null,
+      "full_name": "Daniel Muturi  Gachonja",
+      "spouse": "Martha Nungari Wanjira",
+      "children": [
+        "Travis Kariuki",
+        "Trizah Wanjiru"
+      ],
+      "mobile_number": "712247213",
+      "parents_in_laws": "Teresia Wanjiru Gachanja; Ben Ndungu; Elizabeth Muthoni",
+      "residential_address": "Kiondoo",
+      "alternative_contact": "701476387"
+    },
+    {
+      "membership_no": 59,
+      "actual_balance_kes": null,
+      "name_on_balances_list": "Francis  Ngugi",
+      "form_no": null,
+      "full_name": "Francis  Ngugi",
+      "spouse": "Ann Njeri",
+      "children": [
+        "Franciswilliam Kariuki",
+        "Dawndavise Kariuki"
+      ],
+      "mobile_number": "724777391",
+      "parents_in_laws": "Kimani Ngugi; Mirriam Ngugi; Nicholas Kamau; Esther Muthoni  Githeo",
+      "residential_address": "Lanet",
+      "alternative_contact": null
+    },
+    {
+      "membership_no": 60,
+      "actual_balance_kes": null,
+      "name_on_balances_list": "David Mwangi Kimani",
+      "form_no": null,
+      "full_name": "David Mwangi Kimani",
+      "spouse": "Judy Wairimu",
+      "children": [
+        "Nelius Njeri",
+        "Tezian Wairimu",
+        "Debra Waithera",
+        "Natasha Wambui",
+        "Ethan Kimani",
+        "Cathy Winfred",
+        "Wilfred Kimani"
+      ],
+      "mobile_number": "729072016",
+      "parents_in_laws": "John Kimani; Hannah Njeri",
+      "residential_address": "Nyonjoro",
+      "alternative_contact": "713706021"
+    },
+    {
+      "membership_no": 63,
+      "actual_balance_kes": null,
+      "name_on_balances_list": "Irene Wanjiru",
+      "form_no": null,
+      "full_name": "Irene Wanjiru",
+      "spouse": null,
+      "children": [
+        "Linet Wambui",
+        "Cyrus Munyua"
+      ],
+      "mobile_number": "723854269",
+      "parents_in_laws": "Diana Wanjiru; John Munyua",
+      "residential_address": "Lanet Jambo",
+      "alternative_contact": null
+    },
+    {
+      "membership_no": 67,
+      "actual_balance_kes": null,
+      "name_on_balances_list": "Vincent Mburu",
+      "form_no": null,
+      "full_name": "Vincent Mburu",
+      "spouse": null,
+      "children": [],
+      "mobile_number": null,
+      "parents_in_laws": null,
+      "residential_address": null,
+      "alternative_contact": null
+    },
+    {
+      "membership_no": 76,
+      "actual_balance_kes": null,
+      "name_on_balances_list": "Simon  Ndungu Wanjiru",
+      "form_no": null,
+      "full_name": "Simon  Ndungu Wanjiru",
+      "spouse": "Sarah Njeri  Ndungu",
+      "children": [
+        "Beatrice Wanjiku",
+        "Aquenas Njeri",
+        "Beatrice Wanjiku",
+        "Precious Wangari Ndungu",
+        "Prudent Njeri Ndungu"
+      ],
+      "mobile_number": "727835955",
+      "parents_in_laws": "Ndungu Gichuki; Beatrice Wanjiku; Sthephen Njuguna; Mangiriti Wangari",
+      "residential_address": "Lanet Umoja",
+      "alternative_contact": null
+    },
+    {
+      "membership_no": 101,
+      "actual_balance_kes": null,
+      "name_on_balances_list": "Geoffrey Kimani",
+      "form_no": null,
+      "full_name": "Geoffrey Kimani",
+      "spouse": "Beth Waithira",
+      "children": [
+        "Naomi Wangari",
+        "Rose Wanjiru",
+        "James Njoroge"
+      ],
+      "mobile_number": "+254714460491",
+      "parents_in_laws": "Peninah Njeri; Rose Wanjiru; Eliud Kamau",
+      "residential_address": "Pipeline",
+      "alternative_contact": "+254736411972"
+    }
+  ]
+}

@@ -18,7 +18,7 @@
                 @break
             @case('color')
                 <div class="d-flex gap-2">
-                    <input type="color" class="form-control form-control-color" value="{{ $value ?: '#1f6f5c' }}" oninput="document.getElementById('{{ $key }}').value = this.value">
+                    <input type="color" class="form-control form-control-color" value="{{ $value ?: '#23395d' }}" oninput="document.getElementById('{{ $key }}').value = this.value">
                     <input type="text" name="{{ $key }}" id="{{ $key }}" class="form-control" value="{{ $value }}" pattern="#[0-9a-fA-F]{6}">
                 </div>
                 @break

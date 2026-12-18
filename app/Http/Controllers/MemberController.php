@@ -39,11 +39,14 @@ class MemberController extends Controller
     public function index(Request $request)
     {
         $status = $request->input('status');
+        $noPhoneOnly = $request->boolean('no_phone');
         $members = Member::with('wallet')
             ->when($status, fn ($q) => $q->where('status', $status), fn ($q) => $q->where('status', '!=', 'rejected'))
+            ->when($noPhoneOnly, fn ($q) => $q->withoutPhone())
             ->orderBy('full_name')->get();
+        $noPhoneCount = Member::where('status', '!=', 'rejected')->withoutPhone()->count();
 
-        return view('members.index', compact('members', 'status'));
+        return view('members.index', compact('members', 'status', 'noPhoneOnly', 'noPhoneCount'));
     }
 
     public function pending()
@@ -114,6 +117,14 @@ class MemberController extends Controller
                 'phone' => $member->phone,
                 'email' => $emailFree ? $member->email : $member->user->email,
             ]);
+        }
+
+        // Members imported without a phone number get their login once one is added.
+        if (! $member->user && $member->status === 'active' && $member->login_username) {
+            $this->members->createLoginFor($member);
+
+            return redirect()->route('members.show', $member)->with('success',
+                'Member details updated. Login created: '.$member->fresh()->login_username.' / '.User::DEFAULT_PASSWORD.' (sent by SMS).');
         }
 
         return redirect()->route('members.show', $member)->with('success', 'Member details updated.');

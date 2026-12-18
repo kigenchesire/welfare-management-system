@@ -168,6 +168,30 @@ class SmsService
         return trim($text);
     }
 
+    /**
+     * The format phones are stored and shown in: Kenyan numbers as 07XXXXXXXX / 01XXXXXXXX,
+     * foreign numbers kept in international form (+46...). Null when there are no digits.
+     */
+    public static function localPhone(?string $phone): ?string
+    {
+        $raw = trim((string) $phone);
+        $digits = preg_replace('/\D+/', '', $raw);
+        if ($digits === '') {
+            return null;
+        }
+        if (str_starts_with($digits, '254') && strlen($digits) === 12) {
+            return '0'.substr($digits, 3);
+        }
+        if (str_starts_with($digits, '0') && strlen($digits) === 10) {
+            return $digits;
+        }
+        if (strlen($digits) === 9 && in_array($digits[0], ['7', '1'], true)) {
+            return '0'.$digits;
+        }
+
+        return (str_starts_with($raw, '+') || strlen($digits) > 10) ? '+'.$digits : $digits;
+    }
+
     /** Convert local numbers (07.., 01..) to international format (+2547..). */
     public static function normalizePhone(?string $phone): ?string
     {

@@ -9,7 +9,7 @@
             @include('partials.submission')
             @include('members._fields', ['member' => null, 'withDate' => true])
 
-            <h2 class="h6 fw-bold mt-4 mb-1">Beneficiaries</h2>
+            <h2 class="section-title mt-4 mb-1">Beneficiaries</h2>
             <p class="small text-muted">Names only. Up to 2 parents, 2 parents-in-law, 1 spouse and any number of children.</p>
             @include('members._beneficiary_rows', ['categories' => $categories])
 

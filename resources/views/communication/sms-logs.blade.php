@@ -38,7 +38,7 @@
 @endif
 
 {{-- Sent SMS over time --}}
-<h2 class="h6 fw-semibold mb-2">Sent SMS by month</h2>
+<h2 class="section-title">Sent SMS by month</h2>
 <div class="row g-2 mb-4">
     @foreach($months as $m)
         <div class="col-6 col-md-4 col-lg-2">
@@ -53,7 +53,7 @@
     @endforeach
 </div>
 
-<h2 class="h6 fw-semibold mb-2">Message log</h2>
+<h2 class="section-title">Message log</h2>
 <div class="card">
     <div class="card-body border-bottom">
         <form class="row g-2" method="GET">

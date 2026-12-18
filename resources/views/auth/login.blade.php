@@ -2,13 +2,13 @@
 @section('title', 'Sign in')
 
 @section('content')
-    <h1 class="h5 fw-bold mb-1">Members Login</h1>
-    <!--<p class="text-muted small mb-4">Use your phone number or email address.</p>-->
+    <h1 class="mb-1">Log IN</h1>
+   {{-- <p class="text-muted mb-4">Sign in with your phone number to see your wallet, contributions and group documents.</p> --}}
 
     <form method="POST" action="{{ route('login') }}" data-no-lock>
         @csrf
         <div class="mb-3">
-            <label class="form-label" for="login">Phone number / email</label>
+            <label class="form-label" for="login">Phone number</label>
             <input type="text" class="form-control @error('login') is-invalid @enderror" id="login" name="login" value="{{ old('login') }}" required autofocus autocomplete="username">
         </div>
         <div class="mb-3">
@@ -26,9 +26,9 @@
         <i class="bi bi-download me-1"></i>Install app on this device
     </button>
 
-    <p class="small text-muted mt-4 mb-0">
+    {{-- <p class="small text-muted mt-4 mb-0">
         Forgot your password? Contact the Secretary at {{ $s['phone'] }} to have it reset.
-        {{-- Public website disabled for now:
-        Not a member yet? <a href="{{ route('home') }}#register">Register here</a>. --}}
-    </p>
+        Public website disabled for now:
+        Not a member yet? <a href="{{ route('home') }}#register">Register here</a>.
+    </p> --}}
 @endsection

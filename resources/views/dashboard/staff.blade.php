@@ -52,6 +52,12 @@
     @push('scripts')
         <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
         <script>
+            Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+            Chart.defaults.color = '#5b5f6a';
+            Chart.defaults.borderColor = '#efebe5';
+            Chart.defaults.plugins.legend.labels.usePointStyle = true;
+            Chart.defaults.elements.bar.borderRadius = 4;
+            Chart.defaults.datasets.bar.maxBarThickness = 26;
             new Chart(document.getElementById('trendChart'), {
                 type: 'bar',
                 data: {
