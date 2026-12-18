@@ -23,12 +23,13 @@ class WalletController extends Controller
         return view('wallets.index', compact('members'));
     }
 
-    public function show(Member $member)
+    public function show(Member $member, WalletService $wallets)
     {
         $member->load('wallet');
 
         return view('wallets.show', [
             'member' => $member,
+            'opening' => $wallets->openingBalance($member),
             'outstanding' => $member->outstandingAmount(),
             'transactions' => $member->walletTransactions()->with('recorder')->latest('transaction_date')->latest('id')->paginate(30),
         ]);
@@ -62,6 +63,24 @@ class WalletController extends Controller
         AuditLogger::log('sms.low_balance_reminders', null, null, ['members' => $members->count(), 'threshold' => $threshold]);
 
         return back()->with('success', 'Reminders sent to '.$members->count().' member(s) with a balance below '.money($threshold).'.');
+    }
+
+    /** Correct a member's opening balance (e.g. from the balances list used at import). */
+    public function setOpeningBalance(Request $request, Member $member, WalletService $wallets)
+    {
+        $data = $request->validate([
+            'opening_balance' => ['required', 'numeric', 'min:-10000000', 'max:10000000'],
+            'reason' => ['required', 'string', 'max:200'],
+        ]);
+        $old = $wallets->openingBalance($member);
+        $tx = $wallets->setOpeningBalance($member, (float) $data['opening_balance'], $data['reason']);
+
+        if (! $tx) {
+            return back()->with('success', 'The opening balance is already '.money($old).'. Nothing changed.');
+        }
+
+        return back()->with('success', 'Opening balance changed from '.money($old).' to '.money((float) $data['opening_balance'])
+            .'. Current wallet balance: '.money((float) $tx->balance_after).'.');
     }
 
     public function adjust(Request $request, Member $member, WalletService $wallets)

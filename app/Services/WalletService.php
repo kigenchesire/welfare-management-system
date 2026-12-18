@@ -147,6 +147,42 @@ class WalletService
         return $this->credit($invoice->member, $paid, 'refund', 'Refund for cancelled '.$invoice->invoice_no.': '.$reason, ['invoice_id' => $invoice->id]);
     }
 
+    /** The member's opening balance: all "Opening balance" entries netted (credits minus debits). */
+    public function openingBalance(Member $member): float
+    {
+        return round((float) WalletTransaction::where('member_id', $member->id)->where('type', 'opening_balance')
+            ->selectRaw("COALESCE(SUM(CASE WHEN direction = 'credit' THEN amount ELSE -amount END), 0) as total")
+            ->value('total'), 2);
+    }
+
+    /**
+     * Change the opening balance. History is never edited: the difference is posted as a
+     * new "Opening balance" entry, so the current balance moves by exactly that amount.
+     * Returns null when the figure is unchanged.
+     */
+    public function setOpeningBalance(Member $member, float $newOpening, string $reason): ?WalletTransaction
+    {
+        return DB::transaction(function () use ($member, $newOpening, $reason) {
+            $this->walletFor($member);
+            Wallet::where('member_id', $member->id)->lockForUpdate()->first(); // one change at a time per member
+            $old = $this->openingBalance($member);
+            $new = round($newOpening, 2);
+            $diff = round($new - $old, 2);
+            if ($diff == 0.0) {
+                return null;
+            }
+
+            $desc = 'Opening balance changed from '.money($old).' to '.money($new).': '.$reason;
+            $tx = $diff > 0
+                ? $this->credit($member, $diff, 'opening_balance', $desc)
+                : $this->debit($member, abs($diff), 'opening_balance', $desc, [], true); // opening balances may be negative (amount owed)
+
+            AuditLogger::log('wallet.opening_balance_changed', $member, ['opening_balance' => $old], ['opening_balance' => $new, 'reason' => $reason], $desc);
+
+            return $tx;
+        });
+    }
+
     public function adjust(Member $member, string $direction, float $amount, string $reason, bool $authorizeNegative): FinancialAdjustment
     {
         return DB::transaction(function () use ($member, $direction, $amount, $reason, $authorizeNegative) {

@@ -151,6 +151,7 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::get('/payments/{payment}', [PaymentController::class, 'show'])->whereNumber('payment')->name('payments.show');
     });
     Route::post('/wallets/{member}/adjust', [WalletController::class, 'adjust'])->middleware('permission:adjustments.manage')->name('wallets.adjust');
+    Route::put('/wallets/{member}/opening-balance', [WalletController::class, 'setOpeningBalance'])->middleware('permission:adjustments.manage')->name('wallets.opening');
     Route::post('/wallets/low-balance-reminders', [WalletController::class, 'remindLowBalances'])->middleware('permission:deposits.record')->name('wallets.remind');
     // Office expenditure account
     Route::get('/office', [OfficeController::class, 'index'])->middleware('permission:office.view')->name('office.index');
