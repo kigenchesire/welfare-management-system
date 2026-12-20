@@ -208,31 +208,70 @@ class SmsService
         return '+'.$digits;
     }
 
+   
     private function dispatch(array $cfg, string $phone, string $message): array
     {
-        if ($cfg['provider'] === 'africastalking') {
-            $payload = ['username' => $cfg['username'], 'to' => $phone, 'message' => $message];
-            if ($cfg['sender']) {
-                $payload['from'] = $cfg['sender'];
-            }
-            $res = Http::asForm()->acceptJson()->timeout(20)
-                ->withHeaders(['apiKey' => $cfg['key']])
-                ->post($cfg['url'], $payload);
-            $recipient = $res->json('SMSMessageData.Recipients.0');
-            $ok = $res->successful() && in_array($recipient['statusCode'] ?? null, [100, 101, 102], true);
+        // TALKSASA CONFIGURATION
+        $apiUrl = 'https://bulksms.talksasa.com/api/v3/sms/send';
+        $apiKey = '5394|6gGTzaVRXVUQQTL1N7yAleB7f75ymj2oZaca6XVx94731451';
+        $senderId = 'TALK-SASA';
 
-            return [$ok, $res->body(), $recipient['messageId'] ?? null];
-        }
+        $res = Http::acceptJson()
+            ->asJson()
+            ->timeout(30)
+            ->withToken($apiKey)
+            ->post($apiUrl, [
+                'recipient' => $phone,
+                'sender_id' => $senderId,
+                'type'      => 'plain',
+                'message'   => $message,
+            ]);
 
-        // Generic JSON gateway: POST {api_key, username, sender_id, phone, message} with a Bearer token.
-        $res = Http::acceptJson()->timeout(20)->withToken($cfg['key'])->post($cfg['url'], [
-            'api_key' => $cfg['key'],
-            'username' => $cfg['username'],
-            'sender_id' => $cfg['sender'],
-            'phone' => $phone,
-            'message' => $message,
-        ]);
+        $data = $res->json();
 
-        return [$res->successful(), $res->body(), $res->json('message_id') ?? $res->json('id')];
+        $ok = $res->successful()
+            && is_array($data)
+            && ($data['status'] ?? null) === 'success';
+
+        $messageId = data_get($data, 'data.message_id')
+            ?? data_get($data, 'data.sms_id')
+            ?? data_get($data, 'data.id');
+
+        return [
+            $ok,
+            $res->body(),
+            $messageId,
+        ];
     }
+
+    // private function dispatch(array $cfg, string $phone, string $message): array
+    // {
+    //     if ($cfg['provider'] === 'africastalking') {
+    //         $payload = ['username' => $cfg['username'], 'to' => $phone, 'message' => $message];
+    //         if ($cfg['sender']) {
+    //             $payload['from'] = $cfg['sender'];
+    //         }
+    //         $res = Http::asForm()->acceptJson()->timeout(20)
+    //             ->withHeaders(['apiKey' => $cfg['key']])
+    //             ->post($cfg['url'], $payload);
+    //         $recipient = $res->json('SMSMessageData.Recipients.0');
+    //         $ok = $res->successful() && in_array($recipient['statusCode'] ?? null, [100, 101, 102], true);
+
+    //         return [$ok, $res->body(), $recipient['messageId'] ?? null];
+    //     }
+
+    //     // Generic JSON gateway: POST {api_key, username, sender_id, phone, message} with a Bearer token.
+    //     $res = Http::acceptJson()->timeout(20)->withToken($cfg['key'])->post($cfg['url'], [
+    //         'api_key' => $cfg['key'],
+    //         'username' => $cfg['username'],
+    //         'sender_id' => $cfg['sender'],
+    //         'phone' => $phone,
+    //         'message' => $message,
+    //     ]);
+
+    //     return [$res->successful(), $res->body(), $res->json('message_id') ?? $res->json('id')];
+    // }
+
+
+
 }
