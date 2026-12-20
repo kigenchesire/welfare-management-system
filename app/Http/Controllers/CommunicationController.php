@@ -50,7 +50,7 @@ class CommunicationController extends Controller
     {
         $data = $request->validate([
             'title' => ['required', 'string', 'max:150'],
-            'body' => ['required', 'string', 'max:600'],
+            'body' => ['required', 'string'],
         ]);
         $members = Member::active()->get();
         $announcement = Announcement::create($data + [

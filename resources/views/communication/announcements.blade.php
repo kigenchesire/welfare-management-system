@@ -15,7 +15,7 @@
                     </div>
                     <div class="mb-3">
                         <label class="form-label" for="body">Message</label>
-                        <textarea name="body" id="body" rows="5" class="form-control" required maxlength="600">{{ old('body') }}</textarea>
+                        <textarea name="body" id="body" rows="7" class="form-control" required>{{ old('body') }}</textarea>
                         <div class="form-text">Keep it short if sending by SMS (about 160 characters per SMS).</div>
                     </div>
                     <div class="form-check mb-3">
