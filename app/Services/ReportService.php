@@ -2,12 +2,14 @@
 
 namespace App\Services;
 
+use App\Models\AuditLog;
 use App\Models\Beneficiary;
 use App\Models\CaseDisbursement;
 use App\Models\Invoice;
 use App\Models\Member;
 use App\Models\OfficeTransaction;
 use App\Models\Payment;
+use App\Models\User;
 use App\Models\WalletTransaction;
 use App\Models\WelfareCase;
 use Illuminate\Http\Request;
@@ -25,6 +27,7 @@ class ReportService
         'member-status' => ['Active and inactive members', 'members', 'Members grouped by membership status.'],
         'registrations' => ['Member registration report', 'members', 'Applications received, approved and rejected.'],
         'beneficiaries' => ['Beneficiary register', 'members', 'Registered beneficiaries for every member.'],
+        'user-logins' => ['User login activity', 'members', 'Who has signed in to the system, how often and when - and who never has.'],
         'cases' => ['Welfare case report', 'welfare', 'All welfare cases with collection progress.'],
         'case-contributions' => ['Contribution report per case', 'welfare', 'Each member\'s contribution for a selected case.'],
         'case-funds' => ['Case fund breakdown', 'welfare', 'Welfare, transport and office money collected, disbursed and still held per case.'],
@@ -51,6 +54,7 @@ class ReportService
             'member-status' => $this->memberStatus($range($this->members(), 'registration_date')->when($r->input('status'), fn ($q, $s) => $q->where('status', $s))),
             'registrations' => $this->registrations($range(Member::with('approver'), 'registration_date')),
             'beneficiaries' => $this->beneficiaries($range(Beneficiary::with('member'), 'created_at')),
+            'user-logins' => $this->userLogins($from, $to, $r->input('access'), $r->input('role')),
             'cases' => $this->cases($range(WelfareCase::with('member'), 'bereavement_date')->when($r->input('status'), fn ($q, $s) => $q->where('status', $s))),
             'case-contributions' => $this->caseContributions($r->input('case_id')),
             'case-funds' => $this->caseFunds($range(WelfareCase::where('status', '!=', 'cancelled'), 'bereavement_date')),
@@ -116,6 +120,69 @@ class ReportService
         ])->all();
 
         return ['columns' => ['Applied', 'Name', 'National ID', 'Phone', 'Source', 'Status', 'Decision date', 'Approved by / reason'], 'rows' => $rows];
+    }
+
+    /**
+     * Every login account: has it ever been used, how many sign-ins (in the selected
+     * period, or ever), first and last sign-in. Sign-ins are counted from the audit log;
+     * "ever signed in" comes from the account's last login time.
+     */
+    private function userLogins(?string $from, ?string $to, ?string $access, ?string $role): array
+    {
+        $roles = \Spatie\Permission\Models\Role::orderBy('name')->pluck('name', 'name')->all();
+        $role = isset($roles[$role]) ? $role : null;
+
+        $users = User::with(['roles', 'member'])->when($role, fn ($q) => $q->role($role))->orderBy('name')->get();
+
+        $logins = AuditLog::where('action', 'auth.login')->whereNotNull('user_id')
+            ->when($from, fn ($q) => $q->whereDate('created_at', '>=', $from))
+            ->when($to, fn ($q) => $q->whereDate('created_at', '<=', $to))
+            ->selectRaw('user_id, COUNT(*) as total, MIN(created_at) as first_at')
+            ->groupBy('user_id')->get()->keyBy('user_id');
+
+        $everIn = $users->filter(fn ($u) => $u->last_login_at !== null);
+        $recent = $users->filter(fn ($u) => $u->last_login_at && $u->last_login_at->gte(now()->subDays(30)));
+        $total = $users->count();
+        $pct = fn ($n) => $total ? round($n / $total * 100).'%' : '0%';
+
+        $rows = $users
+            ->filter(fn ($u) => match ($access) {
+                'logged_in' => $u->last_login_at !== null,
+                'never' => $u->last_login_at === null,
+                'recent' => $u->last_login_at && $u->last_login_at->gte(now()->subDays(30)),
+                default => true,
+            })
+            // Never signed in first, then the longest since the last sign-in.
+            ->sortBy(fn ($u) => [$u->last_login_at ? 1 : 0, $u->last_login_at?->timestamp ?? 0, $u->name])
+            ->map(fn ($u) => [
+                $u->name,
+                $u->username,
+                $u->member?->member_no ?? '-',
+                $u->getRoleNames()->implode(', ') ?: '-',
+                $u->is_active ? 'Active' : 'Disabled',
+                $u->last_login_at ? 'Yes' : 'Never',
+                (string) ($logins[$u->id]->total ?? 0),
+                isset($logins[$u->id]) ? \Illuminate\Support\Carbon::parse($logins[$u->id]->first_at)->format('Y-m-d H:i') : '-',
+                $u->last_login_at?->format('Y-m-d H:i') ?? '-',
+                $u->last_login_at ? $u->last_login_at->diffForHumans() : '-',
+                $u->must_change_password ? 'No (default)' : 'Yes',
+            ])->values()->all();
+
+        return [
+            'columns' => ['Name', 'Username', 'Member No', 'Role', 'Account', 'Ever signed in', ($from || $to) ? 'Sign-ins in period' : 'Sign-ins',
+                'First sign-in', 'Last sign-in', 'Last seen', 'Password changed'],
+            'rows' => $rows,
+            'filters' => [
+                'access' => ['logged_in' => 'Have signed in', 'never' => 'Never signed in', 'recent' => 'Signed in in the last 30 days'],
+                'role' => $roles,
+            ],
+            'summary' => [
+                ['Login accounts', number_format($total), $role ? $role.' role' : 'All roles'],
+                ['Have signed in', number_format($everIn->count()), $pct($everIn->count()).' of accounts'],
+                ['Never signed in', number_format($total - $everIn->count()), $pct($total - $everIn->count()).' of accounts'],
+                ['Active in the last 30 days', number_format($recent->count()), $pct($recent->count()).' of accounts'],
+            ],
+        ];
     }
 
     private function beneficiaries($q): array

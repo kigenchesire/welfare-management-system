@@ -14,6 +14,14 @@
     <strong>{{ $s['group_name'] }}</strong> &middot; {{ $report['title'] }} &middot; {{ $report['period'] }} &middot; Printed {{ now()->format('d M Y H:i') }}
 </div>
 
+@if(!empty($report['summary']))
+    <div class="row g-3 mb-3">
+        @foreach($report['summary'] as [$label, $value, $hint])
+            <div class="col-6 col-lg-3">@include('partials.stat', ['label' => $label, 'value' => $value, 'hint' => e($hint)])</div>
+        @endforeach
+    </div>
+@endif
+
 <div class="card mb-3 no-print">
     <div class="card-body">
         <form class="row g-2 align-items-end" method="GET">

@@ -18,6 +18,9 @@
     <div><strong>{{ $s['group_name'] }}</strong></div>
     <h1>{{ $report['title'] }}</h1>
     <div class="meta">{{ $report['subtitle'] ?? '' }} {{ $report['period'] }} &middot; {{ count($report['rows']) }} row(s) &middot; Generated {{ now()->format('d M Y H:i') }}</div>
+    @if(!empty($report['summary']))
+        <p class="meta">@foreach($report['summary'] as [$label, $value, $hint]){{ $label }}: <strong>{{ $value }}</strong> ({{ $hint }})@if(!$loop->last) &nbsp;&middot;&nbsp; @endif @endforeach</p>
+    @endif
     <table>
         <thead>
         <tr>@foreach($report['columns'] as $i => $col)<th class="{{ in_array($i, $report['numeric']) ? 'num' : '' }}">{{ $col }}</th>@endforeach</tr>
