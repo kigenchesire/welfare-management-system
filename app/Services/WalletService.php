@@ -49,9 +49,11 @@ class WalletService
             $before = round((float) $wallet->balance, 2);
             $after = round($direction === 'credit' ? $before + $amount : $before - $amount, 2);
 
-            if ($after < 0 && ! $allowNegative) {
-                throw new RuntimeException('Insufficient wallet balance. Available: '.money($before).'.');
-            }
+            // if ($after < 0 && ! $allowNegative) {
+            //     throw new RuntimeException('Insufficient wallet balance. Available: '.money($before).'.');
+            // }
+
+            // Allow wallet balances to go negative.
 
             $wallet->balance = $after;
             $wallet->save();
