@@ -35,6 +35,7 @@ class Permissions
         'Communication' => [
             'announcements.manage' => 'Send announcements',
             'sms.view' => 'View SMS logs',
+            'sms.resend' => 'Resend failed SMS messages',
         ],
         'Resources' => [
             'resources.manage' => 'Upload and remove resource documents (constitution, minutes...)',
@@ -65,7 +66,7 @@ class Permissions
             'Secretary' => [
                 'members.view', 'members.manage', 'members.approve', 'beneficiaries.manage',
                 'cases.view', 'cases.manage', 'invoices.view', 'reports.members', 'reports.welfare',
-                'announcements.manage', 'sms.view', 'website.manage',
+                'announcements.manage', 'sms.view', 'sms.resend', 'website.manage',
             ],
             'Treasurer' => [
                 'members.view', 'cases.view', 'invoices.view', 'invoices.manage', 'wallets.view',

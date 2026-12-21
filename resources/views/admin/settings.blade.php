@@ -31,9 +31,10 @@
                 </div>
                 @php($quota = \App\Services\SmsService::quota())
                 <div class="alert {{ \App\Services\SmsService::quotaBlockReason() ? 'alert-danger' : 'alert-info' }} small">
-                    <strong>SMS usage:</strong> {{ number_format($quota['used']) }} sent
+                    <strong>SMS usage:</strong> {{ number_format($quota['used']) }} SMS used ({{ number_format($quota['messages']) }} messages)
                     @if($quota['limit'] > 0) of {{ number_format($quota['limit']) }} ({{ number_format($quota['remaining']) }} remaining)@endif
                     between {{ $quota['start']->format('d M Y') }} and {{ $quota['end']->format('d M Y') }}.
+                    Every 160 characters counts as one SMS, so a 200-character message uses 2.
                     When the limit is reached or the expiry date passes, messages are logged as "blocked" and not sent.
                 </div>
             @endif

@@ -82,25 +82,53 @@ class CommunicationController extends Controller
 
         $quota = SmsService::quota();
 
-        // Monthly cards for the last 12 months: sent / not delivered per month.
+        // Monthly cards for the last 12 months: SMS sent (160 characters each), messages, not delivered.
         $from = now()->startOfMonth()->subMonths(11);
         $rows = SmsLog::where('created_at', '>=', $from)->whereIn('status', ['sent', 'failed', 'blocked'])
-            ->get(['status', 'created_at']);
+            ->get(['status', 'units', 'created_at']);
         $months = [];
         for ($d = now()->startOfMonth(); $d->gte($from); $d->subMonth()) {
-            $months[$d->format('Y-m')] = ['label' => $d->format('M Y'), 'sent' => 0, 'failed' => 0];
+            $months[$d->format('Y-m')] = ['label' => $d->format('M Y'), 'sms' => 0, 'messages' => 0, 'failed' => 0];
         }
         foreach ($rows as $r) {
             $k = $r->created_at->format('Y-m');
-            if (isset($months[$k])) {
-                $months[$k][$r->status === 'sent' ? 'sent' : 'failed']++;
+            if (! isset($months[$k])) {
+                continue;
+            }
+            if ($r->status === 'sent') {
+                $months[$k]['sms'] += $r->units;
+                $months[$k]['messages']++;
+            } else {
+                $months[$k]['failed']++;
             }
         }
 
         $byCategory = SmsLog::where('status', 'sent')->whereBetween('created_at', [$quota['start'], $quota['end']])
-            ->selectRaw('category, COUNT(*) as total')->groupBy('category')->orderByDesc('total')->pluck('total', 'category');
+            ->selectRaw('category, SUM(units) as total')->groupBy('category')->orderByDesc('total')->pluck('total', 'category');
 
-        return view('communication.sms-logs', compact('logs', 'quota', 'months', 'byCategory'));
+        $failed = SmsLog::where('status', 'failed')->selectRaw('COUNT(*) as messages, COALESCE(SUM(units), 0) as sms')->first();
+
+        return view('communication.sms-logs', compact('logs', 'quota', 'months', 'byCategory', 'failed'));
+    }
+
+    /** Resend every failed message (disabled and blocked ones are left alone). */
+    public function resendFailed(SmsService $sms)
+    {
+        if (! $sms->gatewayReady()) {
+            return back()->with('error', 'SMS sending is disabled or the gateway is not configured, so nothing was resent.');
+        }
+        if ($blocked = SmsService::quotaBlockReason()) {
+            return back()->with('error', $blocked.' Nothing was resent.');
+        }
+
+        $queued = $sms->resendFailed();
+        if (! $queued['messages']) {
+            return back()->with('success', 'There are no failed messages to resend.');
+        }
+        AuditLogger::log('sms.resend_failed', null, null, $queued);
+
+        return back()->with('success', 'Resending '.number_format($queued['messages']).' failed message(s) ('.number_format($queued['units']).' SMS). '
+            .'They show as "Pending" until the gateway answers - refresh in a minute to see the results.');
     }
 
     public function testSms(Request $request, SmsService $sms)

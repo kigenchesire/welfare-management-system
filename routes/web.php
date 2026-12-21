@@ -173,6 +173,7 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::post('/announcements', [CommunicationController::class, 'storeAnnouncement'])->name('announcements.store');
     });
     Route::get('/sms-logs', [CommunicationController::class, 'smsLogs'])->middleware('permission:sms.view')->name('sms.logs');
+    Route::post('/sms-logs/resend-failed', [CommunicationController::class, 'resendFailed'])->middleware('permission:sms.resend')->name('sms.resend-failed');
 
     // ---------- Administration ----------
     Route::prefix('admin')->name('admin.')->group(function () {

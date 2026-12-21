@@ -35,7 +35,7 @@ class ResourcesAndSmsTest extends TestCase
         Settings::set('sms_enabled', '1');
         Settings::set('sms_api_url', 'https://sms.test/send');
         Settings::set('sms_api_key', 'key');
-        Http::fake(['*' => Http::response(['SMSMessageData' => ['Recipients' => [['statusCode' => 101, 'messageId' => 'x']]]])]);
+        Http::fake(['*' => Http::response(['status' => 'success', 'data' => ['message_id' => 'x']])]);
     }
 
     public function test_sms_is_blocked_when_annual_limit_is_reached(): void
@@ -64,6 +64,52 @@ class ResourcesAndSmsTest extends TestCase
 
         Settings::set('sms_year_expiry', now()->addMonth()->toDateString());
         $this->assertSame('sent', app(SmsService::class)->send('0711000001', 'Hi', 'test')->status);
+    }
+
+    public function test_long_messages_count_as_several_sms(): void
+    {
+        $this->assertSame(1, SmsService::units(str_repeat('a', 160)));
+        $this->assertSame(2, SmsService::units(str_repeat('a', 161)));
+        $this->assertSame(3, SmsService::units(str_repeat('a', 321)));
+
+        $this->enableSms();
+        Settings::set('sms_annual_limit', '3');
+        $sms = app(SmsService::class);
+
+        $this->assertSame('sent', $sms->send('0711000001', str_repeat('a', 200), 'test')->status); // 2 SMS
+        $this->assertSame(2, SmsService::quota()['used']);
+        $this->assertSame(1, SmsService::quota()['messages']);
+
+        // Another 2-SMS message does not fit in the 1 SMS left; a short one does.
+        $this->assertSame('blocked', $sms->send('0711000002', str_repeat('b', 200), 'test')->status);
+        $this->assertSame('sent', $sms->send('0711000003', 'Short', 'test')->status);
+        $this->assertSame(3, SmsService::quota()['used']);
+        Http::assertSentCount(2);
+    }
+
+    public function test_resend_failed_retries_only_failed_messages(): void
+    {
+        $failed = SmsLog::create(['phone' => '+254711000001', 'message' => str_repeat('x', 170), 'units' => 2, 'category' => 'test', 'status' => 'failed', 'provider' => 'talksasa']);
+        $disabled = SmsLog::create(['phone' => '+254711000002', 'message' => 'Hi', 'category' => 'test', 'status' => 'disabled', 'provider' => 'talksasa']);
+        $blocked = SmsLog::create(['phone' => '+254711000003', 'message' => 'Hi', 'category' => 'test', 'status' => 'blocked', 'provider' => 'talksasa']);
+
+        // Gateway off: nothing is touched.
+        $this->actingAs($this->admin())->post(route('sms.resend-failed'))->assertSessionHas('error');
+        $this->assertSame('failed', $failed->fresh()->status);
+
+        $this->enableSms();
+        $this->actingAs($this->admin())->get(route('sms.logs'))->assertOk()->assertSee('Resend 1 failed');
+        $this->actingAs($this->admin())->post(route('sms.resend-failed'))->assertSessionHas('success');
+
+        $this->assertSame('sent', $failed->fresh()->status);
+        $this->assertSame(2, $failed->fresh()->attempts);
+        $this->assertSame('disabled', $disabled->fresh()->status);
+        $this->assertSame('blocked', $blocked->fresh()->status);
+        Http::assertSentCount(1);
+        Http::assertSent(fn ($r) => $r['recipient'] === '+254711000001');
+
+        // Roles without the permission cannot resend.
+        $this->actingAs($this->staff('Chairperson'))->post(route('sms.resend-failed'))->assertForbidden();
     }
 
     public function test_sms_logs_page_shows_usage_cards(): void

@@ -87,7 +87,7 @@ class SettingDefinitions
             'sms_username' => ['sms', 'text', 'API username', ''],
             'sms_api_key' => ['sms', 'password', 'API key / token', ''],
             'sms_sender_id' => ['sms', 'text', 'Sender ID', ''],
-            'sms_annual_limit' => ['sms', 'number', 'Annual SMS limit (messages per year, 0 = no limit)', '5000'],
+            'sms_annual_limit' => ['sms', 'number', 'Annual SMS limit (SMS of 160 characters per year, 0 = no limit)', '5000'],
             'sms_year_expiry' => ['sms', 'date', 'SMS year expiry date (sending stops after this date until renewed)', ''],
             'sms_tpl_case' => ['sms', 'textarea', 'Template: new welfare case', 'Dear {name}, {group} regrets to announce the passing of {deceased} ({category}) of member {member}. Case {case_no}. Your contribution: {currency} {amount}. Outstanding: {currency} {outstanding}. Paybill {paybill}.'],
             'sms_tpl_invoice' => ['sms', 'textarea', 'Template: invoice', 'Dear {name}, invoice {invoice_no} of {currency} {amount} for {title} has been raised. Outstanding: {currency} {outstanding}. Paybill {paybill}. {group}'],

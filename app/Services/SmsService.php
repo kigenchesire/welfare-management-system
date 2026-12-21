@@ -17,6 +17,15 @@ use Illuminate\Support\Facades\Log;
  */
 class SmsService
 {
+    /** One SMS = 160 characters. Longer messages count as several SMS against the limit. */
+    public const CHARS_PER_SMS = 160;
+
+    /** How many SMS a message uses: 1-160 characters = 1, 161-320 = 2, ... */
+    public static function units(string $message): int
+    {
+        return max(1, (int) ceil(mb_strlen($message) / self::CHARS_PER_SMS));
+    }
+
     public function config(): array
     {
         // Values saved in System Settings win; .env values are the fallback.
@@ -42,6 +51,7 @@ class SmsService
                 'member_id' => $member?->id,
                 'phone' => $phone,
                 'message' => $message,
+                'units' => self::units($message),
                 'category' => $category,
                 'status' => 'pending',
                 'provider' => $cfg['provider'],
@@ -54,20 +64,7 @@ class SmsService
                 return $log;
             }
 
-            if ($blocked = self::quotaBlockReason()) {
-                $log->update(['status' => 'blocked', 'response' => $blocked]);
-
-                return $log;
-            }
-
-            [$ok, $response, $messageId] = $this->dispatch($cfg, $phone, $message);
-            $log->update([
-                'status' => $ok ? 'sent' : 'failed',
-                'response' => mb_substr((string) $response, 0, 2000),
-                'provider_message_id' => $messageId,
-            ]);
-
-            return $log;
+            return $this->deliver($log, $cfg);
         } catch (\Throwable $e) {
             Log::warning('SMS sending failed: '.$e->getMessage());
             if (isset($log)) {
@@ -76,6 +73,73 @@ class SmsService
 
             return $log ?? null;
         }
+    }
+
+    /**
+     * Check the allowance, hand the logged message to the gateway and record the outcome.
+     * Never throws.
+     */
+    private function deliver(SmsLog $log, array $cfg): SmsLog
+    {
+        try {
+            if ($blocked = self::quotaBlockReason($log->units)) {
+                $log->update(['status' => 'blocked', 'response' => $blocked]);
+
+                return $log;
+            }
+
+            [$ok, $response, $messageId] = $this->dispatch($cfg, $log->phone, $log->message);
+            $log->update([
+                'status' => $ok ? 'sent' : 'failed',
+                'response' => mb_substr((string) $response, 0, 2000),
+                'provider_message_id' => $messageId,
+            ]);
+        } catch (\Throwable $e) {
+            Log::warning('SMS sending failed: '.$e->getMessage());
+            $log->update(['status' => 'failed', 'response' => mb_substr($e->getMessage(), 0, 2000)]);
+        }
+
+        return $log;
+    }
+
+    public function gatewayReady(): bool
+    {
+        $cfg = $this->config();
+
+        return $cfg['enabled'] && $cfg['url'] && $cfg['key'];
+    }
+
+    /**
+     * Resend every FAILED message (not disabled or blocked ones). They are marked
+     * pending at once - so a second click cannot send them twice - and sent after the
+     * page has been returned. Each one is updated in place with the new result.
+     *
+     * @return array{messages: int, units: int}
+     */
+    public function resendFailed(): array
+    {
+        $ids = SmsLog::where('status', 'failed')->orderBy('id')->pluck('id')->all();
+        if (! $ids) {
+            return ['messages' => 0, 'units' => 0];
+        }
+        $units = (int) SmsLog::whereIn('id', $ids)->sum('units');
+        foreach (array_chunk($ids, 500) as $chunk) {
+            SmsLog::whereIn('id', $chunk)->where('status', 'failed')
+                ->update(['status' => 'pending', 'response' => 'Queued for resending.']);
+        }
+
+        app()->terminating(function () use ($ids) {
+            @set_time_limit(0);
+            $cfg = $this->config();
+            foreach (array_chunk($ids, 200) as $chunk) {
+                foreach (SmsLog::whereIn('id', $chunk)->where('status', 'pending')->orderBy('id')->get() as $log) {
+                    $log->increment('attempts');
+                    $this->deliver($log, $cfg);
+                }
+            }
+        });
+
+        return ['messages' => count($ids), 'units' => $units];
     }
 
     /**
@@ -106,7 +170,8 @@ class SmsService
     /**
      * The yearly SMS allowance: limit and expiry come from System Settings > SMS Gateway.
      * The SMS year runs for 12 months up to the expiry date (or the calendar year if no
-     * expiry date is set). Only messages actually sent count against the limit.
+     * expiry date is set). Only messages actually sent count against the limit, and each
+     * counts as the number of 160-character SMS it uses.
      */
     public static function quota(): array
     {
@@ -122,11 +187,13 @@ class SmsService
         }
         $end = $expiry ?? now()->endOfYear();
         $start = $end->copy()->subYear()->addSecond();
-        $used = SmsLog::where('status', 'sent')->whereBetween('created_at', [$start, $end])->count();
+        $sent = SmsLog::where('status', 'sent')->whereBetween('created_at', [$start, $end]);
+        $used = (int) (clone $sent)->sum('units');
 
         return [
             'limit' => $limit,
             'used' => $used,
+            'messages' => (clone $sent)->count(),
             'remaining' => $limit > 0 ? max(0, $limit - $used) : null,
             'percent' => $limit > 0 ? min(100, round($used / $limit * 100, 1)) : 0,
             'start' => $start,
@@ -137,15 +204,18 @@ class SmsService
         ];
     }
 
-    /** Why sending is not allowed right now, or null when it is. */
-    public static function quotaBlockReason(): ?string
+    /** Why a message of $units SMS may not be sent right now, or null when it may. */
+    public static function quotaBlockReason(int $units = 1): ?string
     {
         $q = self::quota();
         if ($q['expired']) {
             return 'The SMS year expired on '.$q['end']->format('d M Y').'. Renew the SMS bundle and update the expiry date in System Settings.';
         }
         if ($q['limit'] > 0 && $q['used'] >= $q['limit']) {
-            return 'The annual SMS limit of '.number_format($q['limit']).' messages has been reached.';
+            return 'The annual SMS limit of '.number_format($q['limit']).' SMS has been reached.';
+        }
+        if ($q['limit'] > 0 && $q['used'] + $units > $q['limit']) {
+            return 'This message needs '.$units.' SMS but only '.number_format($q['remaining']).' of the annual limit '.($q['remaining'] === 1 ? 'is' : 'are').' left.';
         }
 
         return null;

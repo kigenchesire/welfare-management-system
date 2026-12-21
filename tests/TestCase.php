@@ -20,6 +20,8 @@ abstract class TestCase extends BaseTestCase
     {
         parent::setUp();
         Settings::flush();
+        // Tests must never reach a real SMS gateway (or any other outside service).
+        \Illuminate\Support\Facades\Http::preventStrayRequests();
     }
 
     protected function admin(): User
