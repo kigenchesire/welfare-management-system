@@ -15,6 +15,7 @@
         @endcan
     @endif
     @can('members.manage')<a href="{{ route('members.edit', $member) }}" class="btn btn-outline-primary">Edit</a>@endcan
+    @can('sms.send')<button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#sendSmsModal"><i class="bi bi-chat-text me-1"></i>Send SMS</button>@endcan
     @if($member->wallet)
         @can('deposits.record')<a href="{{ route('payments.create', ['member_id' => $member->id]) }}" class="btn btn-outline-primary">Record deposit</a>@endcan
         @can('wallets.view')<a href="{{ route('wallets.show', $member) }}" class="btn btn-outline-primary">Wallet</a>@endcan
@@ -209,4 +210,7 @@
         </form>
     </div></div>
 </div>
+@can('sms.send')
+    @include('communication._send_sms_modal', ['smsMember' => $member])
+@endcan
 @endsection

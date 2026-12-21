@@ -1,6 +1,12 @@
 @extends('layouts.app')
 @section('title', 'SMS logs')
 
+@section('actions')
+    @can('sms.send')@can('members.view')
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#sendSmsModal"><i class="bi bi-chat-text me-1"></i>Send SMS</button>
+    @endcan @endcan
+@endsection
+
 @section('content')
 @unless(\App\Support\Settings::bool('sms_enabled'))
     <div class="alert alert-warning">SMS sending is currently disabled. Messages are logged with status "disabled". Configure the gateway in System Settings &rsaquo; SMS Gateway.</div>
@@ -88,7 +94,7 @@
             <div class="col-auto">
                 <select name="category" class="form-select">
                     <option value="">All types</option>
-                    @foreach(['case', 'invoice', 'payment', 'low_balance', 'announcement', 'credentials', 'registration', 'test'] as $c)
+                    @foreach(['direct', 'case', 'invoice', 'payment', 'low_balance', 'announcement', 'credentials', 'registration', 'test'] as $c)
                         <option value="{{ $c }}" @selected(request('category') === $c)>{{ ucfirst(str_replace('_', ' ', $c)) }}</option>
                     @endforeach
                 </select>
@@ -121,4 +127,8 @@
     </div>
     @if($logs->hasPages())<div class="card-footer bg-white">{{ $logs->links() }}</div>@endif
 </div>
+
+@can('sms.send')@can('members.view')
+    @include('communication._send_sms_modal', ['smsMember' => null])
+@endcan @endcan
 @endsection

@@ -28,6 +28,7 @@
         // Block double submissions: disable buttons once the form is sent.
         if (form.method.toLowerCase() === 'post' && !form.hasAttribute('data-no-lock')) {
             setTimeout(function () {
+                if (e.defaultPrevented) return; // a page script stopped the submit (e.g. missing field)
                 form.querySelectorAll('button[type=submit], input[type=submit]').forEach(function (btn) {
                     btn.disabled = true;
                     if (btn.tagName === 'BUTTON') {

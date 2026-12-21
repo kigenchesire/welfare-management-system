@@ -111,6 +111,37 @@ class CommunicationController extends Controller
         return view('communication.sms-logs', compact('logs', 'quota', 'months', 'byCategory', 'failed'));
     }
 
+    /** One message to one member, from the "Send SMS" pop-up. */
+    public function sendSingle(Request $request, SmsService $sms)
+    {
+        $data = $request->validate([
+            'member_id' => ['required', 'integer', 'exists:members,id'],
+            'message' => ['required', 'string', 'max:480'],
+        ], ['member_id.required' => 'Choose the member to send the SMS to.']);
+
+        $member = Member::findOrFail($data['member_id']);
+        $text = trim(preg_replace("/[ \t]+/", ' ', $data['message']));
+        if (! $member->phone) {
+            return back()->withInput()->with('error', $member->full_name.' has no mobile number. Add one on their profile first.');
+        }
+        if (! $sms->gatewayReady()) {
+            return back()->withInput()->with('error', 'SMS sending is disabled or the gateway is not configured. Nothing was sent.');
+        }
+        if ($blocked = SmsService::quotaBlockReason(SmsService::units($text))) {
+            return back()->withInput()->with('error', $blocked.' Nothing was sent.');
+        }
+
+        $log = $sms->send($member->phone, $text, 'direct', $member);
+        AuditLogger::log('sms.direct', $member, null, ['sms_log_id' => $log?->id, 'units' => $log?->units, 'status' => $log?->status]);
+
+        if ($log && $log->status === 'sent') {
+            return back()->with('success', 'SMS sent to '.$member->full_name.' ('.$member->phone.'), using '.$log->units.' SMS.');
+        }
+
+        return back()->withInput()->with('error', 'The SMS to '.$member->full_name.' was not sent ('.($log->status ?? 'invalid number').'). '
+            .($log?->status === 'failed' ? 'It is listed as failed in SMS Logs and can be resent from there.' : ''));
+    }
+
     /** Resend every failed message (disabled and blocked ones are left alone). */
     public function resendFailed(SmsService $sms)
     {

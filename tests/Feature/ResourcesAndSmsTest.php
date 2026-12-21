@@ -112,6 +112,47 @@ class ResourcesAndSmsTest extends TestCase
         $this->actingAs($this->staff('Chairperson'))->post(route('sms.resend-failed'))->assertForbidden();
     }
 
+    public function test_send_a_single_sms_to_one_member(): void
+    {
+        $m = $this->activeMember('Jane Wanjiru');
+        $secretary = $this->staff('Secretary');
+
+        $this->actingAs($secretary)->get(route('members.show', $m))->assertOk()->assertSee('Send SMS')->assertSee('Dear Jane, ');
+        $this->actingAs($secretary)->get(route('sms.logs'))->assertOk()->assertSee('sendSmsModal');
+
+        // Gateway off: refused, nothing logged.
+        $this->actingAs($secretary)->post(route('sms.send'), ['member_id' => $m->id, 'message' => 'Hello'])->assertSessionHas('error');
+        $this->assertSame(0, SmsLog::where('category', 'direct')->count());
+
+        $this->enableSms();
+        $text = 'Dear Jane, '.str_repeat('please remember the meeting on Saturday. ', 5); // over 160 characters
+        $this->actingAs($secretary)->post(route('sms.send'), ['member_id' => $m->id, 'message' => $text])
+            ->assertSessionHas('success');
+        $log = SmsLog::where('category', 'direct')->sole();
+        $this->assertSame('sent', $log->status);
+        $this->assertSame($m->id, $log->member_id);
+        $this->assertSame(2, $log->units);
+        Http::assertSent(fn ($r) => $r['recipient'] === SmsService::normalizePhone($m->phone));
+
+        // Too long, no member, or no permission.
+        $this->actingAs($secretary)->post(route('sms.send'), ['member_id' => $m->id, 'message' => str_repeat('a', 481)])->assertSessionHasErrors('message');
+        $this->actingAs($secretary)->post(route('sms.send'), ['message' => 'Hi'])->assertSessionHasErrors('member_id');
+        $this->actingAs($this->staff('Chairperson'))->post(route('sms.send'), ['member_id' => $m->id, 'message' => 'Hi'])->assertForbidden();
+        $this->actingAs($m->user)->post(route('sms.send'), ['member_id' => $m->id, 'message' => 'Hi'])->assertForbidden();
+        Http::assertSentCount(1);
+    }
+
+    public function test_single_sms_needs_a_phone_number(): void
+    {
+        $m = $this->activeMember();
+        $m->forceFill(['phone' => null])->save();
+        $this->enableSms();
+
+        $this->actingAs($this->admin())->post(route('sms.send'), ['member_id' => $m->id, 'message' => 'Hello'])
+            ->assertSessionHas('error');
+        Http::assertNothingSent();
+    }
+
     public function test_sms_logs_page_shows_usage_cards(): void
     {
         SmsLog::create(['phone' => '+254711000001', 'message' => 'x', 'category' => 'test', 'status' => 'sent', 'provider' => 'africastalking']);

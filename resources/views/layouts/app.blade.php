@@ -94,7 +94,7 @@
 <script src="https://cdn.jsdelivr.net/npm/datatables.net@1.13.8/js/jquery.dataTables.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/datatables.net-bs5@1.13.8/js/dataTables.bootstrap5.min.js"></script>
 @stack('scripts-before')
-<script src="{{ asset('js/app.js') }}?v=4"></script>
+<script src="{{ asset('js/app.js') }}?v=5"></script>
 @stack('scripts')
 </body>
 </html>

@@ -6,7 +6,7 @@
  * Pages always come from the server; only the offline notice, styles, scripts,
  * fonts and icons are cached. Bump VERSION when app.css / app.js change.
  */
-var VERSION = 'wms-v4';
+var VERSION = 'wms-v5';
 var STATIC_CACHE = VERSION + '-static';
 var OFFLINE_URL = new URL('offline', self.registration.scope).href;
 
