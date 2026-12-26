@@ -37,6 +37,7 @@ class Permissions
             'sms.view' => 'View SMS logs',
             'sms.resend' => 'Resend failed SMS messages',
             'sms.send' => 'Send an SMS to a single member',
+            'sms.bulk' => 'Send an SMS to members by wallet balance',
         ],
         'Resources' => [
             'resources.manage' => 'Upload and remove resource documents (constitution, minutes...)',
@@ -67,12 +68,12 @@ class Permissions
             'Secretary' => [
                 'members.view', 'members.manage', 'members.approve', 'beneficiaries.manage',
                 'cases.view', 'cases.manage', 'invoices.view', 'reports.members', 'reports.welfare',
-                'announcements.manage', 'sms.view', 'sms.resend', 'sms.send', 'website.manage',
+                'announcements.manage', 'sms.view', 'sms.resend', 'sms.send', 'sms.bulk', 'website.manage',
             ],
             'Treasurer' => [
                 'members.view', 'cases.view', 'invoices.view', 'invoices.manage', 'wallets.view',
                 'deposits.record', 'adjustments.manage', 'finance.view',
-                'office.view', 'office.manage', 'disbursements.manage', 'reports.financial', 'reports.welfare', 'sms.view', 'sms.send',
+                'office.view', 'office.manage', 'disbursements.manage', 'reports.financial', 'reports.welfare', 'sms.view', 'sms.send', 'sms.bulk',
             ],
             'Member' => [],
         ];

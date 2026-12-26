@@ -2,6 +2,9 @@
 @section('title', 'SMS logs')
 
 @section('actions')
+    @can('sms.bulk')
+        <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#balanceSmsModal"><i class="bi bi-wallet2 me-1"></i>SMS by balance</button>
+    @endcan
     @can('sms.send')@can('members.view')
         <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#sendSmsModal"><i class="bi bi-chat-text me-1"></i>Send SMS</button>
     @endcan @endcan
@@ -94,7 +97,7 @@
             <div class="col-auto">
                 <select name="category" class="form-select">
                     <option value="">All types</option>
-                    @foreach(['direct', 'case', 'invoice', 'payment', 'low_balance', 'announcement', 'credentials', 'registration', 'test'] as $c)
+                    @foreach(['direct', 'balance', 'case', 'invoice', 'payment', 'low_balance', 'announcement', 'credentials', 'registration', 'test'] as $c)
                         <option value="{{ $c }}" @selected(request('category') === $c)>{{ ucfirst(str_replace('_', ' ', $c)) }}</option>
                     @endforeach
                 </select>
@@ -131,4 +134,7 @@
 @can('sms.send')@can('members.view')
     @include('communication._send_sms_modal', ['smsMember' => null])
 @endcan @endcan
+@can('sms.bulk')
+    @include('communication._balance_sms_modal')
+@endcan
 @endsection

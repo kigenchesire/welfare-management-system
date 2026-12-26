@@ -174,6 +174,10 @@ Route::middleware(['auth', 'active'])->group(function () {
     });
     Route::get('/sms-logs', [CommunicationController::class, 'smsLogs'])->middleware('permission:sms.view')->name('sms.logs');
     Route::post('/sms/send', [CommunicationController::class, 'sendSingle'])->middleware(['permission:sms.send', 'throttle:30,1'])->name('sms.send');
+    Route::middleware('permission:sms.bulk')->group(function () {
+        Route::get('/sms/by-balance/preview', [CommunicationController::class, 'balancePreview'])->name('sms.balance.preview');
+        Route::post('/sms/by-balance', [CommunicationController::class, 'sendByBalance'])->middleware('throttle:10,1')->name('sms.balance.send');
+    });
     Route::post('/sms-logs/resend-failed', [CommunicationController::class, 'resendFailed'])->middleware('permission:sms.resend')->name('sms.resend-failed');
 
     // ---------- Administration ----------
